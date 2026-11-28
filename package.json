@@ -1,0 +1,38 @@
+{
+  "name": "reha42",
+  "private": true,
+  "version": "2.1.0",
+  "type": "module",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.12.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@typescript-eslint/eslint-plugin": "6.21.0",
+    "@typescript-eslint/parser": "6.21.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "8.57.1",
+    "eslint-plugin-react-hooks": "4.6.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --mode pages",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint . --ext .ts,.tsx,.cjs,.mjs --max-warnings 0",
+    "check:build": "node scripts/check-build.mjs",
+    "check:pwa": "node scripts/check-build.mjs --pwa",
+    "check:pwa-deps": "node scripts/check-pwa-deps.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">
+  <title>Reha42 — chair — schemat poglądowy</title>
+  <rect width="320" height="160" fill="#edf5f2"/>
+  <path d="M24 140H296" stroke="#c5dbd2" stroke-width="2"/>
+  <g fill="none" stroke="#25695c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="67" cy="39" r="10" fill="#d4e8e0"/><path d="M67 52V91H101V132H115M48 66V94H87M48 94V135M83 94V135M67 65 86 80H105"/><circle cx="234" cy="28" r="10" fill="#d4e8e0"/><path d="M234 41V84L217 132H231M234 84 249 132H263M234 55 217 80M234 55 251 80"/></g>
+</svg>

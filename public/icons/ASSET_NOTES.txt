@@ -1,0 +1,11 @@
+Reha42 application icon provenance
+
+Original geometric 42 mark using the application's existing teal and white.
+icon.svg is the editable vector source. PNG variants were rendered from the
+same paths at 192, 512, and 180 pixels, including a 512-pixel maskable variant.
+No third-party images, stock assets, external fonts, or traced artwork were used.
+
+The PNG background is fully opaque. The white foreground fits inside the
+central safe circle with radius 40% of the image width, preserving the mark
+when an Android launcher applies a mask. Actual launcher rendering and Android
+installation still require a device check.

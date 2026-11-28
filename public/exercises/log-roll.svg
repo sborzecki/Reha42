@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">
+  <title>Reha42 — log-roll — schemat poglądowy</title>
+  <rect width="320" height="160" fill="#edf5f2"/>
+  <path d="M24 140H296" stroke="#c5dbd2" stroke-width="2"/>
+  <g fill="none" stroke="#25695c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="89" r="10" fill="#d4e8e0"/><path d="M60 99 99 103 125 116H146M82 104 67 118H101M23 125H151V137M203 103H292V137"/><circle cx="223" cy="58" r="10" fill="#d4e8e0"/><path d="M223 71V101H260V134H278M223 80 206 104M223 80 246 100"/></g>
+</svg>

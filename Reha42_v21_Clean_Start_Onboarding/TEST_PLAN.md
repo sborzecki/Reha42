@@ -1,0 +1,141 @@
+# Test plan v2.1
+
+Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
+
+## Latest full E2E result — 2026-11-28
+
+The user reported the full configured suite passed all 49 scenarios in a normal terminal after installing the missing full Chromium browser. The agent inspected test-results/.last-run.json: status passed, failedTests empty. This marker does not enumerate tests or command flags; the count comes from the user's report. No successful agent-local rerun is claimed. This supersedes the earlier state with only 3 accepted PWA scenarios; the other 46 are now accepted too.
+
+Accepted automated scope: local-root Chromium lifecycle/onboarding/settings/reset/date states, guide/activity/history, statistics and weekly summaries, covered keyboard/focus, viewport, privacy/storage-error and sequential cross-tab cases, plus PWA assets/activation/scope/control on reload. Existing 146 Vitest and root/subpath build/HTTP results remain their separately recorded evidence. Do not repeat the full suite without new changes or concerns that justify it.
+
+Remaining acceptance: inspect actual layouts/illustrations/readability and device use; execute the Android installation checklist below over an approved HTTPS origin; obtain a fresh dependency audit and review; document satisfactory medical/editorial review; and smoke-test the separately authorized actual deployment. Passing desktop Chromium with emulated viewport widths is not an Android install or a complete accessibility/visual inspection. No deployed-subpath browser result is inferred. R42-09/R42-10 remain open only for these outstanding criteria, not unexecuted automated E2E.
+
+## Earlier PWA-only browser result — 2026-11-28
+
+User-reported execution: npm.cmd run test:e2e -- tests/e2e/pwa.spec.ts passed all 3 scenarios in a normal terminal. The agent inspected test-results/.last-run.json: status passed, failedTests empty. That marker does not identify individual scenarios; the count and command attribution come from the user's report. No successful agent-local rerun is claimed.
+
+Passed scope: local-root Polish standalone manifest and launcher assets; favicon/touch assets; production worker activation, application scope, and control on reload. This is real browser evidence, unlike the earlier static registration check. It does not verify browser behavior at a repository subpath, Android installation, the other 46 E2E scenarios, or visual/keyboard acceptance. Run the full npm.cmd run test:e2e suite in the normal terminal; the Android checklist and fresh dependency audit remain open. R42-09 is not DONE until device acceptance succeeds. The 2026-11-27 checks below remain historical evidence, superseded where they say the three PWA scenarios have never passed.
+
+## PWA verification — 2026-11-27
+
+After the user's successful dependency installation, check:pwa-deps passed independently. The real plugin is now integrated in vite.config.ts. Production generateSW builds at / and /reha42-test/ passed; each generates registration/worker/runtime files and precaches 23 public entries. Strict check:pwa passed at both paths with 25 HTTP resources, including the extensionless-referenced Workbox runtime. It validates registration arguments using stubbed browser APIs; this is not a real browser or worker activation result. The normal root build is restored after verification.
+
+Build, ESLint, and 146 Vitest tests in 7 files passed. A fresh execution of tests/e2e/pwa.spec.ts still failed with spawn EPERM before its three scenarios ran. The existing activation/scope/relaunch scenario is now implementable but remains unverified. Run npm.cmd run test:e2e -- tests/e2e/pwa.spec.ts from a normal terminal, then complete the full suite and the Android checklist below using an approved HTTPS origin. Development mode intentionally has no worker; use production build/preview for PWA testing.
+
+The dependency installation reported 11 vulnerabilities (3 moderate, 8 high). Online npm audit remains blocked in the agent environment; offline output cannot establish a clean dependency audit. A fresh npm.cmd audit --json report and dependency review remain open. No forced fixes or release clearance are implied. These results supersede the historical missing-plugin/dependency statements below, while browser, Android, and medical/editorial acceptance remain outstanding.
+
+| ID | Scenariusz | Oczekiwany rezultat |
+|---|---|---|
+| T01 | Brak daty/typu/szerokości; sprawdzenie dla operacji otwartej i laparoskopowej | Czytelna walidacja; szerokość wrót wymagana przy obu typach. |
+| T02 | 0, liczba ujemna, tekst, nieskończoność | Odrzucone. |
+| T03 | 4,0 i 4.0 | Normalizacja do 4 cm. |
+| T04 | Siatka nieznana przy operacji otwartej i laparoskopowej | Formularz akceptuje; nie zakłada obecności siatki. Pytania o wrota i siatkę widoczne przy obu typach. |
+| T05 | Data przyszła / dzień 0 | Stan informacyjny bez planu ćwiczeń. |
+| T06 | Dni 1,3,4,14,15,28,29,42,43 | Poprawne granice etapów i koniec programu. |
+| T07 | Zmiana czasu, północ, rok przestępny | Różnica dni kalendarzowych poprawna. |
+| T08 | Obsługiwany profil | Właściwy zestaw ćwiczeń. |
+| T09 | Nieobsługiwany typ/rozmiar/siatka | Brak fałszywej personalizacji. |
+| T10 | Podgląd późniejszego etapu | Jasna etykieta podglądu; nie sugeruje gotowości. |
+| T11 | Popup ustawień | Dostępny z poradnika, akcje korekty i nowej rehabilitacji, bez osobnego ekranu. |
+| T12 | Odświeżenie / uszkodzony localStorage | Bez awarii, poprawny fallback. |
+| T13 | UI 320–1440 px, klawiatura | Czytelny i dostępny interfejs. |
+| T14 | Sieć i repozytorium | Brak transmisji parametrów i danych prywatnych. |
+| T15 | Instalacja Android / hosting subpath | Manifest, ikony, uruchomienie działają. |
+| T16 | Regresja zakresu | Brak zgód, ankiet zdrowotnych, timerów i powiadomień; historia tylko wykonania ćwiczeń. |
+| T17 | Treść i ostrzeżenia | Brak twierdzeń o gwarantowanym bezpieczeństwie; dawki orientacyjne, źródła opisane. |
+
+Vitest: daty, walidacja, profile, storage. Playwright: formularz, poradnik, edycja, stany specjalne, responsywność. Test ręczny instalacji Android i przegląd treści. Warunek wydania: build/lint/testy przechodzą, reguły medyczne nie są wymyślone, brak danych osobistych.
+
+| ID | Scenariusz | Oczekiwany rezultat |
+|---|---|---|
+| T18 | Odhaczenie, odświeżenie, odznaczenie | Trwałość i brak duplikatów. |
+| T19 | Podgląd innego etapu | Nie zmienia historii bieżącego dnia. |
+| T20 | Dni 7/8, 14/15, 42/43 | Popup po zakończeniu tygodnia, tylko raz; ostatni tydzień dostępny po dniu 42. |
+| T21 | Powrót po kilku tygodniach | Jeden popup za ostatni zakończony tydzień; pozostałe dostępne ręcznie. |
+| T22 | Brak danych, częściowe wykonanie, dzień przyszły, brak profilu | Poprawny mianownik, brak dzielenia przez zero; przyszłe dni wykluczone. |
+| T23 | Zmiana parametrów i reset | Po potwierdzeniu brak mieszania historii i znaczników; reset usuwa tylko własny klucz. |
+| T24 | Przycisk statystyk, modal, Escape, focus | Dostępny popup i powrót do poradnika. |
+| T25 | Wynik niski lub wysoki | Brak sugestii nadrabiania lub automatycznej progresji. |
+| T26 | Nowy workspace z samą dokumentacją | Inicjalizacja nie nadpisuje dokumentów, nie wymaga starego kodu. |
+| T27 | Dzień 43 i później | Dostęp do historii i końcowego podsumowania; brak nowych zadań. |
+| T28 | Filtry statystyk | Dzień, bieżący/wybrany tydzień i cały okres; poprawne zakresy. |
+| T29 | Brak możliwości zapisu | Jawna informacja, brak fałszywego potwierdzenia trwałego zapisu. |
+
+Testy rozwijać w trakcie sprintów. Przed publikacją wymagany przegląd merytoryczny treści medycznej, niezależnie od testów technicznych.
+
+## Dodatkowe scenariusze onboardingu i ustawień
+| ID | Scenariusz | Oczekiwany rezultat |
+|---|---|---|
+| T30 | Pierwsze otwarcie bez konfiguracji | Pusty onboarding, bez domyślnej daty i bez gotowego planu. |
+| T31 | Poprawny zapis i ponowne uruchomienie | Bezpośrednio poradnik, aktualny dzień przeliczony. |
+| T32 | Zapisany nieobsługiwany profil, przyszła data lub dzień 43 | Bez ponownego onboardingu; właściwy stan poradnika. |
+| T33 | Otwarcie korekty i anulowanie | Dane wstępnie uzupełnione; parametry, historia i znaczniki bez zmian. |
+| T34 | Identyczny zapis, także 4,0 zamiast 4.0 | Brak resetu, ten sam programId i historia. |
+| T35 | Rzeczywista korekta daty/typu/rozmiaru/siatki | Ostrzeżenie, anulowanie zachowuje dane; potwierdzenie tworzy nowy program, przelicza plan i zeruje historię oraz znaczniki. |
+| T36 | Nowa rehabilitacja — anulowanie/potwierdzenie | Anulowanie bez zmian; potwierdzenie usuwa własny klucz, zachowuje obce klucze, pokazuje pusty onboarding. |
+| T37 | Nowy program po resecie | Brak odziedziczonych ćwiczeń i znaczników, nowy programId. |
+| T38 | Błąd zapisu korekty lub usunięcia | Jawny błąd, poprzedni stan zachowany, brak fałszywego sukcesu. |
+| T39 | Uszkodzona konfiguracja | Czytelny stan odzyskiwania; brak cichego usunięcia historii. |
+| T40 | Ustawienia i pozostałe popupy | Obsługa klawiatury, Escape, przywrócenie focusu, brak nakładania dialogów. |
+| T41 | Opcje typu operacji w onboardingu i korekcie | Wyłącznie „Otwarta” i „Laparoskopowa”; oba warianty pozwalają podać wrota i siatkę. Sam wybór laparoskopii nie przypisuje planu referencyjnego dla operacji otwartej. |
+
+Testy jednostkowe normalizacji i cyklu programu; E2E pierwszego startu, ponownego wejścia, korekty i resetu. Użyć wyłącznie syntetycznych danych.
+
+## Sprint 1 verification — 2026-11-26
+
+- Passed: production build and ESLint with zero warnings.
+- Passed: 75 Vitest tests in calendarDay.test.ts, profile.test.ts, and storage.test.ts. These cover calendar boundaries, Warsaw DST changes, leap years, stage boundaries, both surgery types, numeric normalization, reference-only profile selection, storage validation/failures, program replacement, equivalent corrections, and isolated reset.
+- Authored: 21 Playwright scenarios in tests/e2e/program.spec.ts for onboarding, reload, unsupported profiles, special dates, all four corrected fields, unchanged values, cancellation, reset, write/delete failures, corrupt/unavailable storage, modal focus/Escape, midnight refresh, viewport sizes, and network/URL privacy.
+- Discovery passed with npm.cmd run test:e2e -- --list. Browser execution remains blocked: npm.cmd run test:e2e fails with spawn EPERM before scenarios run. A supplemental local Chromium/CDP attempt also failed to initialize a usable test page. No browser scenario, screenshot review, responsive visual check, or manual keyboard check is marked as passed.
+- Pending: browser execution and visual/keyboard inspection for Sprint 1; Sprint 2 activity/statistics scenarios; Sprint 3 PWA/Android and medical content review. Unit tests alone do not establish release readiness.
+
+## Sprint 2 verification — 2026-11-26
+
+- Passed: production build, lint, and 131 unit/static markup tests across 6 files. New tests verify completion toggling and storage failures, stage-specific denominators, elapsed-day clipping, week boundaries, optional/foreign/duplicate filtering, marker persistence, atlas references and local SVG integrity, and React-rendered special-state markup.
+- Expected trackable denominators: weeks 1–6 = 25, 28, 28, 28, 21, 21; all 42 days = 151. Before day 1 and for unsupported profiles there is no percentage. A valid elapsed day without recorded activity has 0% activity.
+- Added 20 Playwright scenarios in activity.spec.ts, bringing discovery to 41 scenarios. These cover image loading, checkboxes/reload/unchecking, read-only previews, day 0/future/unsupported states, failed completion writes, filters, automatic summaries at days 7/8/14/15/42/43, long absence, failed marker writes, retained history after day 42, midnight, and mobile/desktop layout.
+- A fresh standard E2E run still failed with spawn EPERM before scenarios executed. No browser pass, responsive visual inspection, keyboard check, screenshot review, Android installation, or medical review is claimed. Static markup checks exercise React rendering only.
+- Remaining acceptance: execute all 41 E2E scenarios and review actual UI/illustrations, then complete Sprint 3 PWA and Android checks. The user-requested dev server remains available at http://127.0.0.1:5173/.
+
+## Sprint 3 technical verification — 2026-11-26
+
+- Passed: build/lint and 137 Vitest tests in 7 files. New tests verify install metadata, relative identity/scope/start at root and nested paths, actual PNG dimensions, maskable icon presence, and local vector/touch sources.
+- Passed: production build/HTTP checks at / and /reha42-test/, 22 resources each. scripts/check-build.mjs checks exact served bytes and manifest/PNG MIME types, preventing HTML fallback responses from being mistaken for working assets. These checks do not execute the app in a browser.
+- Expected rejection verified: build:pages without VITE_BASE_PATH. A valid synthetic path build succeeded. Normal builds remain available.
+- Inspected the generated 512px icon. The maskable PNG is fully opaque; measured foreground radius is 174.2px, inside the 204.8px central safe circle. Actual launcher appearance is unverified.
+- Added 2 PWA metadata/icon Playwright scenarios, bringing discovery to 43 scenarios in 3 files. A fresh E2E execution attempt still failed with spawn EPERM before scenarios ran.
+- Blocked: the required vite-plugin-pwa package is not cached, and registry installation failed with ECONNREFUSED. Plugin integration is outstanding. Manifest/icon preparation alone does not close R42-09 or the release checks.
+
+### Android acceptance checklist — not executed
+
+1. Complete the required plugin integration, then use an explicitly approved HTTPS test deployment at its real base path. Use synthetic operation data only.
+2. Open the app in Android Chrome and verify the manifest name, icons, launch URL, and scope at that path.
+3. Install from the browser menu or available install prompt. Verify the launcher icon under the device's mask and launch in standalone mode.
+4. Verify first-time onboarding, both surgery types, valid configuration persistence, and direct guide entry on the next launch.
+5. Verify completion persistence, preview-only stages, statistics, latest-week summary behavior, confirmed correction/reset, and cancellation using synthetic data.
+6. Verify that links/assets stay inside the deployment path; no operation parameters appear in URLs or outbound requests. Offline behavior is not an acceptance requirement.
+7. Inspect portrait/landscape layouts, keyboard/focus behavior where applicable, and the local-data-loss notice. Record browser/Android versions and actual results.
+
+Medical/editorial review of all exercise text and illustrations and explicit publication authorization remain separate release conditions.
+
+## Sprint 3 closure follow-up — 2026-11-26
+
+The standard Playwright command now builds and previews production output instead of reusing a development server. It selects npm.cmd on Windows and npm on other platforms; reuseExistingServer is false so a stale dev server cannot be mistaken for the tested build. The 43 scenarios therefore target the production application when the environment permits execution. This configuration change is not evidence that those scenarios passed.
+
+The preliminary source audit in REHABILITATION.md is complete within its stated retrieval limits. It did not clear the exact exercise schedule, illustrations, or profile-selection rule for release. Clinical/editorial acceptance remains open; do not mark it passed from source discovery alone.
+
+## Sprint 4 acceptance ownership
+
+The user moved all unfinished Sprint 3 work to Sprint 4 and requested an immediate start. Retain the existing scenarios and historical results. Sprint 4 must finish real PWA plugin integration, repeat production root/subpath checks, execute browser acceptance for R42-03 and R42-05–08, run Android installation checks, and obtain satisfactory medical/editorial review. Publication requires separate authorization and a deployed smoke test.
+
+Sprint 3 is closed only as a reduced-scope iteration with carryover. No browser result, device result, clinical review, or publication approval follows from that status change. A new production-worker activation/scope scenario accompanies the PWA integration; count it as prepared until actually executed.
+
+Sprint 4 start results: discovery lists 44 scenarios after the added worker activation/scope check. The candidate plugin integration did not build against the incomplete dependency tree and was not retained. The worker check remains unmet until that implementation is completed; this is not a skipped or passing installation test. Existing browser/device and medical acceptance remain outstanding.
+
+## Sprint 4 QA continuation — 2026-11-27
+
+Storage unit coverage now includes stale completion/marker rejection, refusing correction/reset against a replacement program, refusing to recreate a removed program, allowing guarded updates only for a current snapshot, preserving corrupt records, and refusing mutations when the expected-state read fails. Static markup also checks error visibility for unsupported and future-date states.
+
+Five new E2E scenarios cover sequential cross-tab completions, reset from another tab, stale writes before an event is processed, obsolete reset confirmation, and preserving an open settings draft when same-program activity changes. Discovery lists 49 scenarios in 3 files. A fresh execution attempt remains blocked by spawn EPERM, so neither these interactions nor concurrent browser behavior are claimed as verified. No atomic-lock guarantee is provided by the synchronous guard.
+
+Executed checks after the QA change: build/lint and 146 Vitest tests in 7 files passed. Root production build/HTTP validation also passed for 22 resources. These do not close the outstanding browser, plugin, Android, or clinical/editorial acceptance.

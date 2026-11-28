@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">
+  <title>Reha42 — bird — schemat poglądowy</title>
+  <rect width="320" height="160" fill="#edf5f2"/>
+  <path d="M24 140H296" stroke="#c5dbd2" stroke-width="2"/>
+  <g fill="none" stroke="#25695c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="223" cy="57" r="10" fill="#d4e8e0"/><path d="M214 69 203 80H143L119 119H158M146 84 130 132H169M201 82 197 133M203 80H259"/></g>
+</svg>

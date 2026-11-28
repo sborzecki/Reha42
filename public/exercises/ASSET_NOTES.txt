@@ -1,0 +1,11 @@
+Reha42 exercise illustration provenance
+
+These thirteen SVG schematics were originally authored for this project using
+basic vector shapes. No third-party illustrations, stock photos, external fonts,
+traced photographs, or externally linked resources were used. There is no
+third-party attribution or licensing dependency for these source assets.
+
+The files are editable SVG source. They are illustrative schematics, not a
+verified anatomical atlas or a clinical protocol. Text instructions take
+precedence. All illustrations require medical/editorial review before release,
+together with the exercise text from REHABILITATION.md.

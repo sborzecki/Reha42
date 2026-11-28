@@ -1,0 +1,183 @@
+# Backlog v2.1 — Clean Start
+
+Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
+Current iteration: Sprint 4 ACTIVE. Sprint 3 CLOSED WITH CARRYOVER by user instruction. Status: R42-01, R42-02, and R42-04 DONE. R42-03 and R42-05–R42-08 IN REVIEW for final manual/visual acceptance; the user reports all 49 automated browser scenarios passed. R42-09 and R42-10 IN PROGRESS in Sprint 4; R42-11 TODO in Sprint 4. No dates assigned. Medical/editorial review and explicit authorization remain required before publication. Historical entries below retain their original sprint context.
+
+| ID | Sprint | Zadanie | Kryterium ukończenia |
+|---|---|---|---|
+| R42-01 | 0 | Analiza specyfikacji i środowiska | Nowy workspace sprawdzony, pytania i plan uzgodnione. |
+| R42-02 | 1 | Minimalny szkielet React/TS/Vite i Git | Build i lint działają; brak zbędnych bibliotek; .gitignore. |
+| R42-03 | 1 | Onboarding, walidacja, daty i popup ustawień | Pierwsze uruchomienie, pominięcie formularza przy zapisanej konfiguracji, korekta i nowa rehabilitacja z potwierdzeniem, poprawne granice dni. |
+| R42-04 | 2 | Dane ćwiczeń i reguły profili | Udokumentowany zakres; brak fikcyjnych reguł; treść robocza oznaczona. |
+| R42-05 | 2 | Poradnik i podgląd etapów | Karty, instrukcje, dawki i stany specjalne. |
+| R42-06 | 2 | Ilustracje i tekst bezpieczeństwa | Czytelne grafiki z prawami użycia i alt; ostrzeżenia widoczne. |
+| R42-07 | 2 | Odhaczanie i historia | Trwały zapis, odznaczanie, izolacja profili, brak duplikatów. |
+| R42-08 | 2 | Statystyki i tygodniowe podsumowania | Poprawne liczniki, dostępne popupy, brak powtórzeń. |
+| R42-09 | 4 (z 3) | Dokończenie PWA | Zachowane manifest i ikony; integracja vite-plugin-pwa, rzeczywisty test instalacji Android i poprawne ścieżki GitHub Pages. |
+| R42-10 | 4 (z 3) | QA i przegląd treści | Build/lint/testy przechodzą; domknięte zaległe E2E i przegląd medyczny przed wydaniem. |
+| R42-11 | 4 (z 3) | Publikacja | Po osobnej zgodzie użytkownika i spełnieniu kryteriów wydania; smoke test GitHub Pages. |
+
+Testy pisz w trakcie implementacji, nie dopiero w Sprincie 3. Nie rozszerzaj zakresu bez uzgodnienia.
+
+## Android installation preparation — 2026-11-28
+
+The user explicitly wants to install the app on their Android phone now. Prioritize this personal test setup; dependency repair remains pending its requested external installation. Rechecked the existing production build with check:pwa: root registration/scope and 25 HTTP resources passed. Prepared an ignored local archive, .npm-cache/reha42-android-preview-20261128-214215.zip, containing the existing static dist output with PWA entry files at archive root. The archive was verified byte-for-byte against dist. It contains public app assets, not localStorage records or repository credentials.
+
+No remote is configured, no Pages base configuration is present, and no hosting/deployment has occurred. Asked for the intended GitHub repository URL or confirmation that none exists; do not guess an account/repository/base path. The next required input is the hosting target, followed by the repository's separate commit/push/publication authorization where applicable. Prepare the concrete test deployment before requesting that final approval. An Android install result, public-release clearance, or security remediation is not implied by the archive. After a permitted HTTPS test origin exists, use Android Chrome's install command and run the existing device acceptance checklist.
+
+## Dependency audit assessment — 2026-11-28
+
+The user supplied a complete online npm audit report: 11 vulnerable package entries, 8 high and 3 moderate. Several entries are propagated dependency findings, not 11 separate defects in application code. Installed paths were independently inspected with npm ls. All reported entries belong to development/build/lint tooling; npm ls --omit=dev --all lists React, React DOM, and scheduler. This dependency classification is not a claim that build tooling can be ignored or that the application has no security risks.
+
+| Dependency group | Finding and bounded next action |
+|---|---|
+| Five @typescript-eslint entries at 6.21.0 | Upgrade parser and eslint-plugin together to exact 8.74.0. Cached registry metadata confirms ESLint ^8.57.0 and TypeScript >=4.8.4 <6.1.0 compatibility, so retain ESLint 8.57.1 and the legacy configuration. New recommended rules still require an actual lint run. |
+| brace-expansion 1.1.14/2.1.0 and js-yaml 4.1.1 | Apply normal within-range npm audit fix, without --force, and inspect the resulting lockfile/report. Reported fixed floors are brace-expansion 1.1.21/2.1.7 and js-yaml 4.3.2. |
+| minimatch | The obsolete typescript-estree pins 9.0.3; 8.74.0 declares ^11.0.1. Workbox's glob 11.1.0 also uses minimatch 10.2.6, so not all minimatch findings necessarily disappear with the lint upgrade. |
+| glob / workbox-build / vite-plugin-pwa | Workbox 7.4.1 declares glob ^11.0.1; the report flags glob through 14.0.1 and suggests downgrading the PWA plugin to 1.1.0. Do not perform that automatic major downgrade. Preserve the working Vite 8/PWA 2 integration. Assess the remaining report separately; a scoped newer-glob override would cross a declared major range and must not be labelled compatible or applied without actual build/manifest validation. |
+
+Sources checked: [typescript-eslint supported dependencies](https://typescript-eslint.io/users/dependency-versions/), the installed Workbox get-file-details implementation (globSync with fixed project patterns), registry metadata in the public npm cache, [glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), and [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249). The advisory documents glob 14.0.2 and minimatch 11.0.1 as fixed floors. Workbox's current synchronous fixed-pattern use narrows exposure compared with an attacker-controlled globbing service; this is a code-based inference, not removal of the affected dependency.
+
+The required new package archives are absent from both inspected caches. Asked the user to run the exact paired typescript-eslint installation and ordinary npm audit fix --offline=false in their normal network-enabled terminal, then report completion. No successful repair, clean audit, newer-toolchain lint/build, or remediation of the remaining Workbox chain is assumed. Until installation succeeds, the existing 49-scenario E2E result remains baseline evidence for the old dependencies. After changes, repeat relevant lint/build/unit/PWA checks and inspect a fresh audit.
+
+## Latest full browser acceptance and release remainder — 2026-11-28
+
+The user reported all 49 E2E scenarios passed in a normal terminal after installing the full Chromium browser needed for visible execution. The agent inspected test-results/.last-run.json: status passed, failedTests empty. The marker does not enumerate scenarios or command flags; the 49 count comes from the user's report. No agent-local successful rerun is claimed.
+
+Accept the configured local-root Chromium suite: onboarding/settings/reset and date states, guide/activity/history, statistics/weekly summaries, covered keyboard/viewport/privacy/error cases, sequential cross-tab synchronization, and PWA metadata/activation/scope/reload. No automated E2E execution remains pending for this suite. This does not establish Android installation, manual visual/illustration acceptance, all accessibility, browser behavior at the deployed repository path, atomic cross-tab locking, or medical suitability. Keep remaining review tasks open for their actual criteria, not because the automated scenarios are still supposedly unexecuted.
+
+| Remaining release work | Next evidence needed |
+|---|---|
+| Dependency review (R42-10) | A fresh npm audit report for the 11 previously reported vulnerabilities, assessed and remedied where applicable; no forced update or clean-audit result is assumed. |
+| Medical/editorial and manual visual review (R42-06/R42-10) | Review the exact exercise texts, doses, reference-profile scope, safety copy and all 13 illustrations; record corrections and outcome. Inspect actual device layouts/readability. |
+| Android PWA acceptance (R42-09) | Approved HTTPS test origin; actual install, launcher/standalone launch, one-time onboarding, persistence/settings/reset, portrait/landscape checks with synthetic data. |
+| Publication (R42-11) | Actual GitHub Pages target/base, explicit publication authorization, prerequisites satisfied, and deployed smoke test. A controlled test deployment is not medical clearance for public release. |
+
+The functional implementation is ready for this release acceptance work; no new product feature is required by the current documentation. The draft exercise set remains limited to the documented open/4 cm/mesh-yes reference profile. No commit, push, publication, Android result, vulnerability remediation, or clinical approval follows from 49 passing E2E scenarios.
+
+## Earlier PWA-only browser acceptance — 2026-11-28
+
+The user reported all 3 scenarios from npm.cmd run test:e2e -- tests/e2e/pwa.spec.ts passed in their normal terminal. The workspace's test-results/.last-run.json independently records status passed and an empty failedTests list, but does not enumerate scenarios. Accept the three-scenario count from the user's report; do not claim the agent reran them successfully.
+
+This closes local-root browser checks for the Polish standalone manifest/launcher icons, favicon/touch icon, and production worker activation/scope/control after reload. The root/subpath build/HTTP results from 2026-11-27 remain valid evidence; no browser execution at the repository subpath is inferred. R42-09 stays IN PROGRESS pending actual Android installation/launch over HTTPS. R42-10 still owns the other 46 E2E scenarios, visual/keyboard acceptance, dependency audit/review, and medical/editorial acceptance. R42-11 remains TODO; no publication, push, or commit is authorized by this result.
+
+## PWA integration result — 2026-11-27
+
+- The user supplied a successful network-enabled installation result. Independent check:pwa-deps now passes: vite-plugin-pwa 2.0.0 is declared, integrity-pinned in the lockfile, installed, and loads with Workbox. The former missing-dependency blocker is resolved.
+- Integrated the real plugin in vite.config.ts using generateSW. Retained the single static manifest, deferred registration, local public assets, and normal worker lifecycle without forced updates/reloads. No application state schema or medical content changed.
+- Normal and Pages production builds generate registerSW.js, sw.js, and workbox-2fbc6a65.js. Each precaches 23 public entries (about 282 KiB). Strict check:pwa passed at / and /reha42-test/, validating registration URL/scope and 25 exact HTTP resources. Fixed the checker to follow Workbox's extensionless AMD dependency ID to its actual .js runtime.
+- Build, lint, and all 146 Vitest tests across 7 files passed. A fresh attempt to execute the three PWA Playwright scenarios still failed with spawn EPERM before scenarios ran. R42-09 remains IN PROGRESS for real browser activation/relaunch and Android installation over HTTPS; metadata/build success does not close these checks.
+- The user's installation reported 11 vulnerabilities (3 moderate, 8 high). A fresh online audit attempt failed with ECONNREFUSED. Cached advisory matches mention build/lint dependencies and their parents; they are partial historical evidence, not a current audit. Offline audit output does not clear the reported issues. No forced fixes, overrides, or unverified security remediation were introduced. Obtain a fresh audit report before release.
+- Updated current documentation and repository guidance. Restored the normal root build after subpath verification. No commit, push, publication, Android result, or medical acceptance is claimed. The next external checks are npm.cmd run test:e2e -- tests/e2e/pwa.spec.ts and npm.cmd audit --json in a normal network-enabled terminal.
+
+## Earlier PWA repair preparation — 2026-11-27
+
+The user explicitly requested resolving the PWA blockers and identifying any required help. Added read-only check:pwa-deps to distinguish a loadable plugin entry point from an incomplete Workbox tree and missing declaration/lockfile entries. Actual diagnosis: plugin import succeeds, but it is extraneous and Workbox fails on es-abstract/2025/IsArray. The previously identified regenerate-unicode-properties cache gap also remains. A fresh bounded registry ping fails with ECONNREFUSED 127.0.0.1:9.
+
+Added strict check:pwa on the production-build checker. It requires a single generated deferred registration script, executes that registration glue with stubbed browser APIs to validate URL/scope, requires a nonempty worker, and verifies worker/runtime HTTP bytes and JavaScript MIME types. It deliberately fails on the current metadata-only build; it is not real worker activation evidence. Ordinary check:build remains available for existing metadata/path checks.
+
+Requested one external prerequisite: in a normal network-enabled terminal run npm.cmd install --save-dev --save-exact vite-plugin-pwa@2.0.0 --offline=false and supply its result. No successful result has been received yet. This is a dependency-download prerequisite, not a publication or security-policy approval. R42-09 remains blocked; do not mark the integration complete or add a broken import. README.md contains the exact recovery and follow-up verification commands.
+
+Executed checks for this preparation: build, lint, and ordinary metadata/HTTP checks at / and /reha42-test/ passed (22 resources each). The default root build was restored afterward. check:pwa-deps failed on the documented dependency/declaration problems; check:pwa failed on the absent registration script, as expected. No positive worker-generation, browser-activation, or Android result is claimed. Application source and existing unit tests were unchanged.
+
+## Sprint 0 audit — 2026-11-26
+
+- Read all 12 Markdown files, starting with the workspace and package AGENTS.md files and HANDOVER.md. Current documentation is the only requirements source; no previous implementation was consulted.
+- Verified that the workspace contains documentation only. No application scaffold, package.json, dependencies, or Git repository exists.
+- Verified tools in PowerShell: Node v24.21.0, npm.cmd 12.2.0, Git 2.56.1.windows.1. Git repository detection returned the expected "not a git repository" result.
+- Core lifecycle requirements are consistent: one-time onboarding, direct guide entry for any valid saved configuration, settings in a dialog, and no router. Unsupported profiles still have a valid configuration.
+- Confirmed user decision: exactly two surgery types, open/laparoscopic. Both types expose defect width and mesh questions in onboarding and correction. Defect width remains required; mesh remains yes/no/unknown, default unknown. Updated REQUIREMENTS.md, ARCHITECTURE.md, UI_DESIGN.md, HANDOVER.md, and TEST_PLAN.md. This decision does not authorize a laparoscopic exercise plan.
+- Prototype scope follows the documented draft reference profile (open surgery, exactly 4 cm after normalization, mesh yes). Other combinations receive no dedicated exercise plan. The form does not establish complication status or implant type; matching must not imply clinical suitability. Medical review remains required before publication.
+- Confirmed user decision: one active program without an archive. Unchanged normalized input preserves history and shown-week markers; a real correction replaces them only after confirmation and a successful write. A separately confirmed reset removes only Reha42 data.
+- Proposed application location: workspace root, alongside the preserved documentation directory. Follow ARCHITECTURE.md with src/components, src/data, src/utils, src/types.ts, and local public assets; add tests with the relevant implementation.
+- Implementation order remains Sprint 1 foundation and program lifecycle (R42-02–03), Sprint 2 guide and activity (R42-04–08), Sprint 3 PWA, QA, content review, and authorized publication (R42-09–11).
+- First Sprint 1 step after agreement: create a minimal React/TypeScript/Vite scaffold, .gitignore, Git repository without a commit, and lint/test tooling; install dependencies with npm.cmd and verify the initial build and lint. Then implement and test onboarding, calendar dates, storage, and settings.
+- At the initial audit no code had been initialized and no application tests existed. The user subsequently confirmed the history policy and explicitly approved the plan and Sprint 1 start. R42-01 is now complete. No commits or publication were authorized.
+
+## Sprint 1 implementation — 2026-11-26
+
+- R42-02 DONE: React/TypeScript/Vite scaffold in the workspace root, strict TypeScript, ESLint, Vitest, Playwright configuration, lockfile, .gitignore, and Git initialization without a commit. Documentation was preserved. Dependencies installed offline using public cached packages copied into the ignored workspace-local .npm-cache directory; system configuration was not changed. ESLint 8 and typescript-eslint 6 are the available cached lint toolchain, rather than current upstream versions.
+- R42-03 IN REVIEW: one-time onboarding, two surgery types, shared width/mesh fields, Polish validation, normalized decimal input, local calendar dates, stage boundaries, future/day-zero/completed states, direct guide entry for valid saved configurations, settings correction and reset, and guarded corrupt-data replacement.
+- Program state uses reha42.state.v1 with schema validation. Equivalent corrections do not write or reset history; confirmed changes replace the full program in one write. Failed writes/deletions retain the existing state. Reset only removes the Reha42 key. Corrupt data are never silently deleted or overwritten.
+- Date refresh runs at local midnight and when the tab becomes visible or the window regains focus. Native dialogs include keyboard focus handling, Escape, and focus restoration; interactive browser verification is still outstanding.
+- The guide is explicitly a Sprint 1 shell: no exercise cards, activity editing, statistics, weekly summaries, or PWA yet. Those remain in Sprints 2 and 3; profile matching does not imply clinical suitability.
+- Checks passed: npm.cmd run build; npm.cmd run lint; npm.cmd test (75 tests across 3 files). A local dev server returned HTTP 200.
+- Browser suite discovery passed: npm.cmd run test:e2e -- --list (21 scenarios). Execution of npm.cmd run test:e2e is blocked by spawn EPERM when Node attempts to create child processes. A separate local Chromium/CDP attempt also could not initialize a usable test page; no browser scenario or visual check is claimed as passed. R42-03 remains open for verification.
+- Remaining Sprint 1 validation: run the 21 browser scenarios in an environment that permits the runner/browser processes; inspect keyboard access and layouts at 320–1440 px. No Android installation or medical review was performed; both belong to Sprint 3.
+- No commit, push, or publication performed.
+
+## Sprint 2 implementation — 2026-11-26
+
+- R42-04 DONE for the prototype: a typed atlas and four stage definitions in src/data, with doses copied from REHABILITATION.md. Only the documented open/4 cm/mesh-yes reference is matched. No laparoscopic or other unsupported plan is inferred; unknown implant and complication status remain explicit limitations. Draft content is labelled and not medically verified.
+- R42-05 IN REVIEW: exercise cards, stage selection with current/future/past labels, read-only previews, and states before surgery, on day 0, after day 42, and without a dedicated plan. Future/day-zero states have no exercise cards. Unsupported profiles have no exercise set or reference stage assignment.
+- R42-06 IN REVIEW: visible safety text copied from the specification and 13 original local SVG schematics with descriptive Polish alt text. public/exercises/ASSET_NOTES.txt records provenance and review limits. No third-party artwork was used; visual and medical review are outstanding.
+- R42-07 IN REVIEW: current-day completion checkboxes, immutable completion updates, unchecking, and local persistence. Only documented trackable exercises for today's stage can be recorded. Previews never edit history; optional log-roll and bike guidance are excluded. Failed writes retain the stored and displayed completion state.
+- R42-08 IN REVIEW: daily counts/progress, statistics dialog with day/current-week/selected-week/all-elapsed filters, and automatic summaries for the latest completed week only. Persisted shown-week markers prevent repetition; a session guard prevents repeat prompts after a failed marker write while explaining that the marker was not saved. No overlapping dialogs. A new/corrected program leaves markers empty until its next activation, midnight update, or launch. Week 6 includes the entire-program summary; history and previews remain after day 42.
+- Denominators are based only on trackable exercises in elapsed days: week totals 25/28/28/28/21/21, 151 for days 1–42. No future days, optional guidance, unknown exercises, duplicate entries, or foreign program IDs enter the result. No plan or no elapsed days produces no percentage; elapsed days without records show zero activity.
+- Passed: npm.cmd run build; npm.cmd run lint; npm.cmd test (131 tests in 6 files). Tests include static React markup assertions, which do not substitute for browser interaction or visual review. The local dev server and an exercise asset returned HTTP 200.
+- Playwright discovery passes for 41 scenarios across program.spec.ts and activity.spec.ts. A fresh execution attempt still failed before tests ran with spawn EPERM. Browser, focus, responsive layout, and actual asset appearance remain unverified; Sprint 1 and Sprint 2 browser acceptance are open.
+- No new dependencies, medical rules, backend, analytics, timers, health diary, commits, pushes, or publication were added. The existing user-requested development server remains available on http://127.0.0.1:5173/.
+- Next: browser acceptance for R42-03 and R42-05–08, followed by Sprint 3 PWA/Android work and the required medical/editorial review. Publication still requires explicit user authorization.
+
+## Sprint 3 technical preparation — 2026-11-26
+
+- R42-09 IN PROGRESS: added a Polish standalone manifest with relative app identity, start URL, scope, and launcher icon URLs. index.html references the manifest, favicon, and 180px touch icon through Vite's base placeholder. Original 192px/512px PNG icons, a 512px maskable icon, editable SVG source, and provenance notes are in public/icons.
+- Inspected the generated 512px icon. Pixel checks confirm an opaque maskable background and a 174.2px foreground radius inside the 204.8px safe circle. Actual Android launcher rendering and installation have not been tested.
+- Added build:pages with explicit VITE_BASE_PATH validation; .env.example documents project-path and domain-root configuration. A missing path is rejected rather than guessing a repository name. No deployment workflow or remote changes were added.
+- Added scripts/check-build.mjs and check:build. The script validates built metadata, actual PNG sizes, local resource URLs, and HTTP bodies/MIME types using a temporary Vite preview server. Both / and the synthetic /reha42-test/ path passed with 22 HTTP resources. These are build/HTTP checks, not browser interaction or an Android install test.
+- Dependency blocker: vite-plugin-pwa is not cached. An offline metadata lookup failed with ENOTCACHED; an installation attempt failed with ECONNREFUSED at the environment proxy. package.json/package-lock.json retain their existing dependency set. Plugin/service-worker integration was not replaced or claimed complete. Do not mark R42-09 DONE before the specified plugin is integrated and installation is verified.
+- Passed: production build, GitHub Pages build with VITE_BASE_PATH=/reha42-test/, lint, 137 Vitest tests across 7 files, and root/subpath build/HTTP checks. Missing-base rejection was also checked as an expected failure.
+- R42-10 IN PROGRESS: added metadata/icon browser scenarios; Playwright discovery now lists 43 scenarios in 3 files. A fresh execution attempt still failed before tests ran with spawn EPERM. Browser interaction, responsive layout/focus, Android installation, and medical/editorial review remain outstanding.
+- Next: obtain the real vite-plugin-pwa dependency in an environment with registry access, integrate it while retaining one authoritative manifest, and repeat build/subpath/browser checks. Complete the Android checklist and medical/editorial review before an explicitly authorized release.
+- No commit, push, or publication. The local development preview has been restarted at http://127.0.0.1:5173/.
+
+## Sprint 3 closure attempt — 2026-11-26
+
+- Rechecked the two technical blockers after the request to finish Sprint 3. Registry installation still fails with ECONNREFUSED, and the standard E2E runner still fails with spawn EPERM before any scenario executes. No placeholder package or replacement service worker was introduced.
+- Checked available browser integrations through Plugin Management. The relevant result provides a cloud browser rather than access to this local loopback server, so it cannot resolve the local acceptance checks within the current authorized setup. No account connection or hosted publication was requested or performed.
+- Changed Playwright to build and preview the production application, selecting npm.cmd on Windows and npm elsewhere. Existing server reuse is disabled to avoid accepting an old dev server as the tested release. Browser results are still pending; this configuration improvement does not imply execution.
+- Completed a bounded editorial source audit in REHABILITATION.md, documenting accessible material and retrieval limits. It did not validate the exact stage doses, reference matching, or illustrations for release. Clinical/editorial acceptance remains unresolved; the program is still a labelled draft.
+- Passed after these changes: build/lint and 137 Vitest tests. All 43 browser scenarios are discoverable. No Android installation or successful E2E execution is claimed.
+- Requested the registry installation and E2E results from a normal VS Code terminal outside the restricted agent environment. These are missing execution evidence, not a new request for project authorization. Continue plugin integration once the real dependency is available.
+
+| Sprint 3 closure condition | Current evidence | Status |
+|---|---|---|
+| Required PWA plugin integration | Dependency cannot be fetched in the agent environment | BLOCKED |
+| Manifest, icons, deployment paths | Root/subpath build and HTTP checks passed; icon geometry checked | IMPLEMENTED |
+| Browser acceptance | 43 scenarios prepared; process creation fails before execution | BLOCKED |
+| Android installation | Checklist prepared; no device result | NOT VERIFIED |
+| Medical/editorial acceptance | Preliminary evidence audit completed with unresolved validation limits | NOT CLEARED |
+| Publication | No approved target or explicit release authorization; acceptance gates remain open | NOT STARTED |
+
+Sprint 3 is not complete. Repeating successful unit tests or changing this status cannot replace the missing plugin, browser/device results, and satisfactory content review.
+
+## Sprint 4 start and carryover — 2026-11-26
+
+The user explicitly moved unfinished Sprint 3 tasks to Sprint 4 and requested an immediate start. Sprint 3 is now CLOSED WITH CARRYOVER for its delivered preparation work. The previous closure table remains historical execution evidence, not the current iteration assignment. No unfinished task or acceptance check was marked completed by the move.
+
+| Carried task | Sprint 4 status | Next action / acceptance |
+|---|---|---|
+| R42-09 — remaining PWA integration and installation | IN PROGRESS; dependency repair blocked | Complete the real plugin dependency tree and lockfile, integrate with the existing manifest, verify root/subpath builds and worker scope, then test Android installation. |
+| R42-10 — final QA and medical/editorial review | IN PROGRESS | Execute production E2E, visual/keyboard/device checks and satisfactory content review; includes open browser criteria from R42-03 and R42-05–08. |
+| R42-11 — publication | TODO, dependent on acceptance and explicit authorization | Agree the actual target and base path, obtain separate authorization, publish, and perform the deployed smoke test. |
+
+First Sprint 4 work performed:
+
+- Inspected the current environment and found vite-plugin-pwa 2.0.0 present as an extraneous installed package, superseding the earlier package-absence observation.
+- Tried the real generateSW integration against the existing manifest. The build failed on missing es-abstract/2025/IsArray in the incomplete dependency tree. Reproducible offline installation then failed because required cached dependencies were missing (including regenerate-unicode-properties; an initial resolution also lacked the required caniuse-lite version).
+- Did not retain the candidate plugin import, dependency declaration, or temporary transitive override without a successful reproducible install. The application keeps its prior working build configuration and unchanged declared dependency set. This is an active dependency blocker, not a substitute implementation.
+- Added a production service-worker activation/scope/relaunch acceptance scenario in pwa.spec.ts for R42-09. It is prepared, not passed, and is expected to remain unmet until plugin integration is completed. Existing browser execution restrictions remain separate.
+- Updated SPRINT_PLAN.md, HANDOVER.md, README.md, TEST_PLAN.md, and repository guidance to make Sprint 4 the active iteration. Clinical/editorial requirements, local-data rules, one-program history policy, and publication/commit/push authorization are preserved.
+- Checks after the Sprint 4 start: working build, lint, all 137 Vitest tests, dependency declaration/lockfile consistency, and the root build/HTTP check passed (22 resources). Playwright discovery lists 44 scenarios. No scenario execution, Android installation, or medical acceptance is newly claimed.
+
+No new product features or external publication were introduced. Sprint 4 is active with the first task started; renumbering the iteration does not remove environment or review blockers.
+
+## Sprint 4 QA continuation — 2026-11-27
+
+- Rechecked the PWA environment: the plugin remains extraneous, es-abstract/2025/IsArray and regenerate-unicode-properties are absent, and the cache has metadata but no complete required package archive. A registry ping still fails with ECONNREFUSED. Repeating the previous offline resolution cannot repair those missing inputs; no broken plugin import was added.
+- A fresh standard E2E attempt still failed with spawn EPERM before scenarios ran. Browser, Android, and medical/editorial acceptance remain open.
+- R42-10 QA identified a sequential stale-tab data-loss path: a tab holding an older program snapshot could overwrite newer completion/summary records or delete a replacement program. Added an expected-snapshot guard before configured-program writes and resets; ordinary onboarding checks for an empty key. A failed or conflicting read refuses mutation. Explicit recovery keeps its separate confirmation requirement.
+- Added storage-event synchronization. Same-program activity changes update the view while keeping an open settings draft; replacement/removal closes obsolete dialogs and uses the current saved configuration. Weekly summaries reread current storage before calculating a marker. Storage errors are visible even for unsupported or pre-program guide states.
+- This is best-effort synchronous stale-state protection, not a cross-tab transaction or lock. Truly simultaneous interleavings are not claimed to be solved. No schema, storage key, exercise rules, or medical workflow changed.
+- Added 8 storage unit cases and a static markup check for error visibility. Added 5 browser scenarios for sequential two-tab updates, external reset, a delayed-event stale write, obsolete reset confirmation, and preservation of an in-progress settings draft. Discovery now lists 49 scenarios; they are prepared, not passed.
+- Passed after the QA changes: build, lint, all 146 Vitest tests in 7 files, and the root build/HTTP check (22 resources). Runtime browser behavior remains unverified; the new checks do not close R42-09, R42-10, or the release conditions.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Reha42</title>
+  <rect width="512" height="512" fill="#126c64"/>
+  <g fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 160 112 280H218M196 160V352"/>
+    <path d="M256 202C256 140 376 138 376 204C376 246 328 270 272 330L254 352H382"/>
+  </g>
+</svg>
