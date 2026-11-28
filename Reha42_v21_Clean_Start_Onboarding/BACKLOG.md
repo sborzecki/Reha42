@@ -19,7 +19,15 @@ Current iteration: Sprint 4 ACTIVE. Sprint 3 CLOSED WITH CARRYOVER by user instr
 
 Testy pisz w trakcie implementacji, nie dopiero w Sprincie 3. Nie rozszerzaj zakresu bez uzgodnienia.
 
-## Android installation preparation — 2026-11-28
+## GitHub Pages test-deployment preparation — 2026-11-28
+
+The user reported the source is on GitHub. Local inspection confirms initial commit 56b00c7, branch master, and origin https://github.com/sborzecki/Reha42.git. Prepared .github/workflows/deploy-pages.yml locally: manual workflow_dispatch only, Node 24/npm ci, lint/unit checks, configure-pages metadata, build:pages/check:pwa at the actual Pages base path, upload only dist, and dependent deploy with scoped Pages/OIDC permissions. It does not publish on push. No new application dependencies or UI were introduced.
+
+Added an ignored .env.pages.local for /Reha42/. Local build:pages and strict check:pwa -- /Reha42/ passed (25 HTTP resources); workflow YAML/manual trigger/permissions/job dependency/path build/dist upload were inspected. Restored the normal root dist output for local preview. GitHub-hosted installation/execution has not run here. The earlier 146-unit/49-E2E acceptance remains its separately recorded baseline, not a new CI result.
+
+Next user-controlled steps: commit/push the prepared configuration, select GitHub Actions as the Pages source, then explicitly run Deploy Android test to GitHub Pages on master when deciding to publish this draft test build. Expected URL: https://sborzecki.github.io/Reha42/ in the default project-site configuration. No live URL was verified; unavailable web retrieval cannot establish a 404 or success. No agent commit/push/publication occurred. R42-09 remains IN PROGRESS for real HTTPS/device results, R42-10 for remaining acceptance, and final-release R42-11 remains pending its separate conditions. Medical/editorial review and unresolved dependency audit are not cleared by this preparation.
+
+## Earlier Android installation preparation — 2026-11-28
 
 The user explicitly wants to install the app on their Android phone now. Prioritize this personal test setup; dependency repair remains pending its requested external installation. Rechecked the existing production build with check:pwa: root registration/scope and 25 HTTP resources passed. Prepared an ignored local archive, .npm-cache/reha42-android-preview-20261128-214215.zip, containing the existing static dist output with PWA entry files at archive root. The archive was verified byte-for-byte against dist. It contains public app assets, not localStorage records or repository credentials.
 

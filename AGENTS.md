@@ -38,7 +38,9 @@ Use Vitest for pure logic and Playwright for user flows. Use `*.test.ts` for uni
 
 ## Commit & Pull Request Guidelines
 
-A Git repository has been initialized without commits. Use concise, imperative subjects, such as `Add profile validation`. PRs should explain behavior changes, link relevant backlog items or issues, report actual checks, and include screenshots for UI changes. Obtain authorization before committing, pushing, or publishing.
+The user created the initial commit and connected origin to https://github.com/sborzecki/Reha42.git; the current branch is master. Use concise, imperative subjects, such as `Add profile validation`. PRs should explain behavior changes, link relevant backlog items or issues, report actual checks, and include screenshots for UI changes. Obtain authorization before committing, pushing, or publishing.
+
+The local .github/workflows/deploy-pages.yml prepares GitHub Pages for Android testing. It is workflow_dispatch only: pushing code does not deploy. It uses Pages metadata for the base path, builds/checks the static PWA, and publishes only dist after explicit manual invocation. The ignored .env.pages.local currently sets /Reha42/ for matching local checks. Workflow YAML and local /Reha42/ PWA/HTTP checks pass; GitHub workflow execution, the live HTTPS URL, and Android installation are not yet verified. Keep the separate public-release content/security acceptance requirements.
 
 ## Privacy & Product Constraints
 
