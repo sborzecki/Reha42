@@ -18,14 +18,14 @@ describe('documented draft content and local artwork', () => {
     expect(stages.flatMap((stage) => stage.exercises).filter((entry) => !entry.trackable).map((entry) => entry.exerciseId))
       .toEqual(['log-roll', 'bike']);
   });
-  it('provides original local SVGs and descriptive alt text for every exercise', () => {
+  it('provides local JPEG illustrations and descriptive alt text for every exercise', () => {
     for (const exercise of Object.values(exercises)) {
-      const file = `public/exercises/${exercise.id}.svg`;
+      const file = `public/exercises/${exercise.id}.jpg`;
       expect(exercise.imageAlt.length).toBeGreaterThan(20);
       expect(existsSync(file)).toBe(true);
-      const svg = readFileSync(file, 'utf8');
-      expect(svg).toContain('viewBox="0 0 320 160"');
-      expect(svg).not.toMatch(/<script|<image|href=/i);
+      const jpeg = readFileSync(file);
+      expect(jpeg.subarray(0, 3).toString('hex')).toBe('ffd8ff');
+      expect(jpeg.subarray(-2).toString('hex')).toBe('ffd9');
     }
     expect(existsSync('public/exercises/ASSET_NOTES.txt')).toBe(true);
   });

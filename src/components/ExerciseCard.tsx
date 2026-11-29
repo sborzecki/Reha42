@@ -9,7 +9,7 @@ export default function ExerciseCard({ exercise, entry, canRecord, checked, onCh
 }) {
   return (
     <article className="exercise-card" aria-labelledby={`exercise-${exercise.id}`}>
-      <img src={`${import.meta.env.BASE_URL}exercises/${exercise.id}.svg`} alt={exercise.imageAlt} width="320" height="160" loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}exercises/${exercise.id}.jpg`} alt={exercise.imageAlt} width="960" height="480" loading="lazy" />
       <div className="exercise-body">
         <h3 id={`exercise-${exercise.id}`}>{exercise.name}</h3>
         <p className="exercise-dose"><span>Orientacyjnie: </span>{entry.suggestedDose}</p>

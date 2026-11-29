@@ -4,7 +4,7 @@
 
 The application is a React/TypeScript/Vite project in the workspace root. Product documentation is preserved under `Reha42_v21_Clean_Start_Onboarding/`. Reha42 is a Polish-language, 42-day rehabilitation guide planned as a static PWA. Read that folder's `AGENTS.md`, `HANDOVER.md`, `REQUIREMENTS.md`, and `ARCHITECTURE.md` before implementation; consult `TEST_PLAN.md` for acceptance scenarios and update `BACKLOG.md` as work progresses.
 
-The application uses `src/components/` for UI, `src/data/` for the documented draft atlas and reference stages, `src/utils/` for validation, dates, storage, completion tracking, and statistics, and `src/types.ts` for shared types. Original exercise schematics and provenance notes live under `public/exercises/`. Install metadata lives in `public/manifest.webmanifest`; original app icons live under `public/icons/`. Unit and static markup tests live beside source files; browser scenarios live under `tests/e2e/`.
+The application uses `src/components/` for UI, `src/data/` for the documented draft atlas and reference stages, `src/utils/` for validation, dates, storage, completion tracking, and statistics, and `src/types.ts` for shared types. Current exercise illustrations are thirteen 960x480 JPEGs under `public/exercises/`, generated with built-in imagegen using the user's `Reha42_v21_Clean_Start_Onboarding/graph_example.png` style reference. Original SVG schematics are retained as legacy source. ASSET_NOTES.txt and GENERATION_PROMPTS.txt record provenance/prompts; generated PNG originals are kept in the ignored workspace .npm-cache/exercise-originals. Install metadata lives in `public/manifest.webmanifest`; original app icons live under `public/icons/`. Unit and static markup tests live beside source files; browser scenarios live under `tests/e2e/`.
 
 ## Build, Test, and Development Commands
 
@@ -47,5 +47,7 @@ The local .github/workflows/deploy-pages.yml prepares GitHub Pages for Android t
 ## Privacy & Product Constraints
 
 Keep user data local; never include personal or medical records in source, URLs, or external services. Use versioned application storage keys and reset only Reha42 data after confirmation. Do not invent medical rules or assign unsupported profiles a fallback plan. Medical content requires review before publication.
+
+The guide stage picker sits directly below the current rehabilitation day. Reference-profile details belong in settings; the separate preview paragraph was removed at the user's request. Keep preview option labels and read-only behavior. The complete SafetyNotice follows the displayed exercise list and precedes App's scope/discharge-advice note. Current JPEG artwork is precached; legacy exercise SVGs are not. Generated illustrations do not constitute medical review.
 
 Active-program writes and reset calls must pass the expected snapshot to storage helpers so stale tabs cannot sequentially overwrite newer records or recreate a removed program. Onboarding uses an expected empty key; explicit corrupt-data replacement is allowed only after its existing confirmation. The guard is synchronous and is not a distributed transaction or lock. Covered sequential cross-tab scenarios passed in the user's full E2E run; truly simultaneous interleavings remain a limitation.

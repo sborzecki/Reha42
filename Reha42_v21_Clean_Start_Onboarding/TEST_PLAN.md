@@ -2,6 +2,12 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
+## Illustration and safety-layout verification — 2026-11-29
+
+Updated the existing atlas artwork check to require real local JPEG headers/end markers and descriptive alt text for all 13 exercise IDs. All 146 tests in 7 files passed, including existing guide/special-state, date, storage and activity cases. Lint passed. Built the real /Reha42/ Pages output: 23 precached entries (963.86 KiB) and strict PWA/HTTP validation passed for 25 resources. The build checker now also asserts every current JPEG is in the worker manifest and verifies its image/jpeg MIME and bytes. Legacy SVGs remain source files outside the active exercise precache. Generated images were visually inspected; a bridge head-support issue was corrected through imagegen before delivery. Exported JPEGs retain 2:1 proportions without clipping.
+
+SafetyNotice now appears after the exercise list and before the existing discharge-advice scope note, with unchanged content. Earlier mobile text/selector changes remain included. Actual new-layout/image review on the user's phone and medical/editorial review remain pending; earlier 49-scenario E2E evidence does not validate the revised visuals. The established agent-local spawn EPERM limit is unchanged; no fresh browser pass is claimed. Normal root build/HTTP checks are repeated after the Pages path check to restore the desktop preview output.
+
 ## CI timezone regression verification — 2026-11-28
 
 The first user-run Pages workflow failed the two local-midnight DST cases. Reproduction before the fix: start npm.cmd test -- src/utils/calendarDay.test.ts with TZ=UTC; 30/32 passed, with exactly the reported spring-offset and autumn-duration failures. After moving timezone setup to the test coordinator before worker creation, the full npm.cmd test suite started from TZ=UTC passed all 146 tests in 7 files. The workflow also sets TZ at build-job startup. Existing 23/25-hour assertions remain unchanged.

@@ -60,7 +60,7 @@ test('previewing all stages never edits history or offers future completion cont
   const saved = await readStored(page);
   for (const stage of ['4', '15', '29']) {
     await page.getByLabel('Etap poradnika').selectOption(stage);
-    await expect(page.getByText('Podgląd etapu — bez zapisu wykonania.')).toBeVisible();
+    await expect(page.locator('#guide-stage option:checked')).toContainText('przyszły — podgląd');
     await expect(page.getByRole('checkbox')).toHaveCount(0);
     expect(await readStored(page)).toEqual(saved);
   }

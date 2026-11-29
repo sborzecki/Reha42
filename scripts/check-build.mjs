@@ -55,7 +55,9 @@ for (const icon of manifest.icons) {
   const url = new URL(icon.src, manifestUrl);
   urls.set(url.href, url);
 }
-for (const file of (await readdir('public/exercises')).filter((name) => name.endsWith('.svg'))) {
+const exerciseImages = (await readdir('public/exercises')).filter((name) => name.endsWith('.jpg'));
+assert.ok(exerciseImages.length > 0, 'Missing current exercise illustrations.');
+for (const file of exerciseImages) {
   const url = new URL(`exercises/${file}`, pageUrl);
   urls.set(url.href, url);
 }
@@ -83,6 +85,9 @@ if (requirePwa) {
   assert.equal(workerScope.href, pageUrl.href, 'Worker scope must match the app deployment path.');
   const worker = await readFile(fileFor(workerUrl), 'utf8');
   assert.ok(worker.length > 100, 'Generated worker is empty or truncated.');
+  for (const file of exerciseImages) {
+    assert.ok(worker.includes(`exercises/${file}`), `Exercise illustration missing from precache: ${file}`);
+  }
   urls.set(workerUrl.href, workerUrl);
   // Workbox may be bundled into sw.js or emitted as a separate runtime.
   // Workbox's AMD loader appends .js to extensionless dependency IDs.
@@ -106,6 +111,7 @@ try {
     assert.ok(Buffer.from(await response.arrayBuffer()).equals(expected), `Wrong HTTP content for ${url.pathname}`);
     if (url.href === manifestUrl.href) assert.match(response.headers.get('content-type') ?? '', /application\/manifest\+json/);
     if (url.pathname.endsWith('.png')) assert.match(response.headers.get('content-type') ?? '', /image\/png/);
+    if (url.pathname.endsWith('.jpg')) assert.match(response.headers.get('content-type') ?? '', /image\/jpeg/);
     if (url.pathname.endsWith('.js')) assert.match(response.headers.get('content-type') ?? '', /(?:text|application)\/javascript/);
   }));
   console.log(`Verified build at ${pathBase}: manifest scope/start/icons${requirePwa ? ', worker registration/scope' : ''} and ${urls.size} HTTP resources. Browser and Android checks remain separate.`);

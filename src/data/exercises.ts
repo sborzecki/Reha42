@@ -6,7 +6,7 @@ export const exercises: Record<string, Exercise> = {
     id: 'breathing', name: 'Oddychanie przeponowe',
     instructions: 'W wygodnej pozycji, spokojny wdech nosem i wydech ustami.',
     precautions: 'Bez wymuszonego wypychania brzucha.',
-    imageAlt: 'Schemat spokojnego oddychania w wygodnej pozycji.',
+    imageAlt: 'Schemat spokojnego oddychania w leżeniu z dłońmi na tułowiu.',
   },
   ankle: {
     id: 'ankle', name: 'Pompowanie stopami',
@@ -36,7 +36,7 @@ export const exercises: Record<string, Exercise> = {
     id: 'calf', name: 'Wspięcia na palce',
     instructions: 'Przy stabilnym oparciu powoli unoś i opuszczaj pięty.',
     precautions: 'Zachowaj równowagę.',
-    imageAlt: 'Schemat osoby stojącej przy stabilnym oparciu.',
+    imageAlt: 'Schemat wspięcia na palce przy stabilnym oparciu krzesła.',
   },
   core: {
     id: 'core', name: 'Aktywacja mięśnia poprzecznego',

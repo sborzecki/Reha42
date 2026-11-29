@@ -19,6 +19,30 @@ Current iteration: Sprint 4 ACTIVE. Sprint 3 CLOSED WITH CARRYOVER by user instr
 
 Testy pisz w trakcie implementacji, nie dopiero w Sprincie 3. Nie rozszerzaj zakresu bez uzgodnienia.
 
+## Safety placement and full illustration refresh — 2026-11-29
+
+The user requested moving Ważne wskazówki below the displayed exercises, above App's Zalecenia wypisowe scope note, and generating new simple artwork for every exercise using graph_example.png as the style reference. Moved the entire unchanged SafetyNotice to the end of StageGuide; it remains visible in special states too. Preserved all earlier uncommitted mobile layout refinements and existing draft/safety wording.
+
+Inspected the user's local reference and generated all 13 requested illustrations with the built-in imagegen tool, one prompt per exercise plus one targeted correction to support the head in the small-bridge drawing. Visually checked the generated compositions against the existing exercise actions, including heel contact and single-arm-only Bird Dog. This is a visual/content-consistency check, not medical validation. Preserved the generated PNG originals under ignored .npm-cache/exercise-originals, exported unclipped 960x480 quality-92 JPEGs to public/exercises, and connected every card to its local JPEG. Total delivered image size is 705,248 bytes. No extra application dependency, remote image URL, or medical dose/rule was added. Legacy SVGs remain preserved.
+
+Updated alt text where needed, source/provenance notes, and the full prompt record at public/exercises/GENERATION_PROMPTS.txt. Updated the existing artwork-integrity test for JPEG signatures. The PWA now precaches the current JPEGs, omits legacy exercise SVGs, and check:pwa verifies all 13 JPEG precache references plus exact image/jpeg HTTP resources. Pages build at /Reha42/ passed: 23 precache entries, 963.86 KiB, 25 checked HTTP resources. All 146 tests in 7 files and lint passed. Normal root build/HTTP verification is performed afterward for preview. Earlier 49 E2E results do not verify this new artwork/layout; the known agent spawn EPERM and actual phone review remain separate. No commit, push or deployment was performed.
+
+## Mobile layout refinement — 2026-11-29
+
+The user reported preliminary phone tests passed on a Xiaomi Redmi Note 8 Pro running Android; OS/browser versions and individual checklist results were not supplied, so complete Android acceptance is not inferred. Requested three presentation changes and clarified the stage picker belongs directly below the current rehabilitation day section.
+
+Moved the reference-profile notice with its existing text/condition into SettingsDialog's menu. Removed its block from the main guide while retaining unsupported-plan explanations. Removed the separate preview notice; option labels still distinguish current/future/previous stages, previews still cannot record completions, and existing safety/draft text remains. Moved the unchanged stage select immediately after the guide heading and reduced its preceding spacing. No profile rules, medical doses, storage schema, completion logic, or dependencies changed.
+
+Updated existing static-markup and browser expectations that referred to the removed paragraph. Local checks passed: 146 Vitest tests in 7 files, lint, Pages build and strict PWA/HTTP validation at /Reha42/ (25 resources). Updated UI_DESIGN.md to capture the user's clarified layout requirements. New phone/visual acceptance and browser rerun results are separate from the earlier 49-scenario baseline; no commit, push, or publication is performed by this edit.
+
+A targeted preview E2E attempt first encountered the agent-owned local preview on port 4173. Stopped that owned preview and retried; execution then failed with the existing spawn EPERM restriction, before the scenario ran. It is not a passing test. Rebuilt and verified the normal root output (25 HTTP resources) and restored the local preview at http://127.0.0.1:4173/ for review. The modified phone layout still needs inspection after the user-controlled commit/push/manual deployment; the normal worker lifecycle requires closing old app windows before the update activates.
+
+## Successful build reported; Android checks started — 2026-11-29
+
+The user reported the build succeeded after the timezone fix and is checking the app on an Android phone. Local Git shows the fix committed as 489f499. Accept the successful build as user-reported evidence; do not claim independent inspection of GitHub logs or all deployment jobs. The previous CI timezone failure is no longer the current reported build blocker.
+
+Device acceptance is IN PROGRESS, not passed. Pending results include actual installation and standalone launch, one-time onboarding/direct guide on relaunch, completion persistence, settings/cancellation, portrait/landscape readability, and device/Android/Chrome details. R42-09 and the relevant R42-10 manual checks stay open until results arrive. The dependency review, medical/editorial acceptance, and final deployed smoke checks are not cleared by build success. No code changes or repeated automated tests were needed for this status update.
+
 ## Pages CI timezone correction — 2026-11-28
 
 The user ran the prepared GitHub workflow and reported two failing Warsaw DST tests: the spring offset was 0 instead of -60, and the autumn day was 24 instead of 25 hours. The build job exited before deployment. Reproduced both exact failures locally by starting the calendar test file with TZ=UTC: 30 passed, 2 failed. This establishes that the existing test.env setting was insufficient for Date's timezone under the worker-thread pool.

@@ -1,5 +1,29 @@
 Reha42 exercise illustration provenance
 
+Current illustrations (2026-11-29)
+
+The application now displays thirteen JPEG illustrations, one per documented
+exercise ID. These were generated using the built-in imagegen tool, using the
+user-supplied Reha42_v21_Clean_Start_Onboarding/graph_example.png as a style
+reference. The reference's clean outlines, soft shading, restrained clothing
+colours and light background informed the new drawings; English annotations
+and anatomical cutaways were not included. The reference was supplied by the
+user; its ownership/licensing was not independently audited.
+
+The full prompts, including a targeted bridge head-support correction, are in
+GENERATION_PROMPTS.txt. The generated final compositions were visually checked
+against the existing written actions. This is not a medical/editorial review.
+Exercise instructions and doses were not changed or expanded.
+
+Delivery files are 960 x 480 JPEGs at quality 92, downscaled from the generated
+2:1 PNGs without cropping or changing poses. Original PNGs are preserved in
+the ignored workspace .npm-cache/exercise-originals directory. No runtime
+image-generation API, external image URL or extra application dependency was
+introduced. PWA precaching includes the current JPEGs and omits the legacy
+exercise SVGs, which remain available below as source/provenance material.
+
+Legacy SVG schematics
+
 These thirteen SVG schematics were originally authored for this project using
 basic vector shapes. No third-party illustrations, stock photos, external fonts,
 traced photographs, or externally linked resources were used. There is no

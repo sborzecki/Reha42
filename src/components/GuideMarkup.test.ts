@@ -34,7 +34,7 @@ describe('guide and statistics markup (without browser interaction)', () => {
   it('retains completed-program previews without completion controls', () => {
     const markup = renderGuide({ ...program, profile: { ...program.profile, surgeryDate: '2026-10-14' } });
     expect(markup).toContain('Program 42 dni zakończony');
-    expect(markup).toContain('Podgląd etapu — bez zapisu wykonania.');
+    expect(markup).toContain('wcześniejszy — podgląd');
     expect(markup).toContain('class="exercise-card"');
     expect(markup).not.toContain('type="checkbox"');
   });

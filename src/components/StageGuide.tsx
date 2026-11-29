@@ -32,34 +32,27 @@ export default function StageGuide({ program, now, error, onCompletion }: {
         {day === 0 && <p>Dzień operacji to dzień 0. Zakres poradnika zaczyna się od kolejnego dnia.</p>}
         {day > 42 && <p>Nie ma nowych zadań. Zapisane dane i historia pozostają w tej przeglądarce.</p>}
       </div>
+      {reference && day >= 1 && <div className="stage-picker field">
+        <label htmlFor="guide-stage">Etap poradnika</label>
+        <select id="guide-stage" value={displayed.fromDay} onChange={(event) => setSelectedStage(Number(event.target.value))}>
+          {stages.map((item) => <option key={item.fromDay} value={item.fromDay}>
+            Dni {item.fromDay}–{item.toDay} · {item.title}{stage?.fromDay === item.fromDay ? ' (bieżący)'
+              : item.fromDay > day ? ' (przyszły — podgląd)' : ' (wcześniejszy — podgląd)'}
+          </option>)}
+        </select>
+      </div>}
       {error && <p className="notice error" role="alert">{error}</p>}
-      <div className="notice">
-        {reference ? <>
-          <h2>Roboczy profil referencyjny</h2>
-          <p>Operacja otwarta, wrota 4 cm, siatka. Materiał nie jest zweryfikowanym protokołem ani potwierdzeniem gotowości do ćwiczeń.</p>
-        </> : <>
-          <h2>Brak dedykowanego planu</h2>
-          <p>Dla podanych parametrów nie ma udokumentowanego zestawu ćwiczeń. Plan referencyjny nie zostanie przypisany do tego wariantu.</p>
-          <p>Informacje o spokojnym chodzeniu i dopuszczalnym wysiłku sprawdź w zaleceniach wypisowych.</p>
-        </>}
-      </div>
-      <SafetyNotice />
+      {!reference && <div className="notice">
+        <h2>Brak dedykowanego planu</h2>
+        <p>Dla podanych parametrów nie ma udokumentowanego zestawu ćwiczeń. Plan referencyjny nie zostanie przypisany do tego wariantu.</p>
+        <p>Informacje o spokojnym chodzeniu i dopuszczalnym wysiłku sprawdź w zaleceniach wypisowych.</p>
+      </div>}
       {reference && day >= 1 && <>
         {stage && <div className="today-progress" aria-live="polite">
           <p><strong>Zapisano dziś: {todayStats.completed} z {todayStats.total} ćwiczeń</strong></p>
           <progress aria-label="Odnotowane wykonanie ćwiczeń bieżącego dnia" max={todayStats.total} value={todayStats.completed} />
           <p className="field-hint">Odhaczanie jest opcjonalne. Wynik nie określa gotowości do wysiłku.</p>
         </div>}
-        <div className="stage-picker field">
-          <label htmlFor="guide-stage">Etap poradnika</label>
-          <select id="guide-stage" value={displayed.fromDay} onChange={(event) => setSelectedStage(Number(event.target.value))}>
-            {stages.map((item) => <option key={item.fromDay} value={item.fromDay}>
-              Dni {item.fromDay}–{item.toDay} · {item.title}{stage?.fromDay === item.fromDay ? ' (bieżący)'
-                : item.fromDay > day ? ' (przyszły — podgląd)' : ' (wcześniejszy — podgląd)'}
-            </option>)}
-          </select>
-        </div>
-        {!isToday && <p className="notice preview-notice"><strong>Podgląd etapu — bez zapisu wykonania.</strong> Przeglądanie innych etapów nie oznacza gotowości do ćwiczeń. Sam upływ dni nie świadczy o gotowości do wysiłku.</p>}
         <h2 className="exercise-section-title">{displayed.title} · dni {displayed.fromDay}–{displayed.toDay}</h2>
         <p className="field-hint">Materiał roboczy; dawki są przykładowe, nie obowiązkowe. Etapy 15–42 to przykłady na późniejszy okres, o ile odpowiadają zaleceniom pooperacyjnym i przebiegowi gojenia.</p>
         <p className="field-hint">Ilustracje są schematyczne. Instrukcja tekstowa ma pierwszeństwo; ilustracje także wymagają przeglądu medycznego.</p>
@@ -69,6 +62,7 @@ export default function StageGuide({ program, now, error, onCompletion }: {
             onChange={(completed) => onCompletion(day, entry.exerciseId, completed)} />)}
         </div>
       </>}
+      <SafetyNotice />
     </section>
   );
 }

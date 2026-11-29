@@ -23,7 +23,8 @@ export default defineConfig(({ mode }) => {
         injectRegister: 'script-defer',
         registerType: 'prompt',
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+          // Cache the current JPEG illustrations; retain legacy exercise SVGs as source only.
+          globPatterns: ['**/*.{js,css,html,jpg,png,webmanifest}', 'icons/*.svg'],
           cleanupOutdatedCaches: true,
           // An update waits until existing app windows close, preserving drafts.
           skipWaiting: false,

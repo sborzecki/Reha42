@@ -83,7 +83,7 @@ select {
 .scope-note p { margin: .3rem 0 0; }
 footer { color: var(--muted); font-size: .875rem; padding: 1.8rem 0; margin-top: 2rem; border-top: 1px solid var(--border); }
 .guide { max-width: 48rem; margin: 0 auto; }
-.guide-heading { margin-bottom: 2rem; }
+.guide-heading { margin-bottom: 1.25rem; }
 .guide h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
 .stage-name { font-size: 1.2rem; color: var(--accent); }
 .stage-name span { color: var(--muted); }
@@ -101,11 +101,11 @@ progress::-webkit-progress-bar { background: #e5efeb; }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
 progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 .today-progress .field-hint { margin-top: .7rem; }
-.stage-picker { margin-top: 2rem; }
+.stage-picker { margin-top: 0; }
 .exercise-section-title { margin-top: 2rem; }
 .exercise-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
 .exercise-card { display: flex; flex-direction: column; background: white; border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; }
-.exercise-card > img { display: block; width: 100%; height: auto; aspect-ratio: 2; background: #edf5f2; }
+.exercise-card > img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: contain; background: #fbf8f1; }
 .exercise-body { display: flex; flex-direction: column; padding: 1.25rem; flex: 1; }
 .exercise-body h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 .75rem; }
 .exercise-dose { color: var(--accent); font-size: .9375rem; font-weight: 600; }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ProfileInput, ProgramState } from '../types';
 import { sameProfile } from '../utils/profile';
+import { selectProfile } from '../utils/selectProfile';
 import Dialog from './Dialog';
 import ProfileForm from './ProfileForm';
 
@@ -38,6 +39,10 @@ export default function SettingsDialog({ program, onSave, onReset, onClose }: {
       {error && <p className="notice error" role="alert">{error}</p>}
       {view === 'menu' && <>
         <p>Dane i historia są zapisane tylko w tej przeglądarce.</p>
+        {selectProfile(program.profile) === 'reference' && <div className="notice">
+          <h2>Roboczy profil referencyjny</h2>
+          <p>Operacja otwarta, wrota 4 cm, siatka. Materiał nie jest zweryfikowanym protokołem ani potwierdzeniem gotowości do ćwiczeń.</p>
+        </div>}
         <div className="settings-actions">
           <button className="secondary" onClick={() => setView('edit')}>Popraw dane operacji</button>
           <button className="danger-outline" onClick={() => setView('reset')}>Rozpocznij nową rehabilitację</button>
