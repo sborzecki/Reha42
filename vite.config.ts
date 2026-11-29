@@ -4,6 +4,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ mode }) => {
+  // Set the coordinator timezone before Vitest creates worker threads.
+  // test.env runs inside those threads, too late to configure Node's Date.
+  if (mode === 'test') process.env.TZ = 'Europe/Warsaw';
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const pagesBase = env.VITE_BASE_PATH;
   if (mode === 'pages' && (!pagesBase || !/^\/(?:[A-Za-z0-9._-]+\/)*$/.test(pagesBase)
@@ -32,7 +35,6 @@ export default defineConfig(({ mode }) => {
       include: ['src/**/*.test.ts'],
       environment: 'node',
       pool: 'threads',
-      env: { TZ: 'Europe/Warsaw' },
     },
   };
 });

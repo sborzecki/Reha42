@@ -2,6 +2,12 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
+## CI timezone regression verification — 2026-11-28
+
+The first user-run Pages workflow failed the two local-midnight DST cases. Reproduction before the fix: start npm.cmd test -- src/utils/calendarDay.test.ts with TZ=UTC; 30/32 passed, with exactly the reported spring-offset and autumn-duration failures. After moving timezone setup to the test coordinator before worker creation, the full npm.cmd test suite started from TZ=UTC passed all 146 tests in 7 files. The workflow also sets TZ at build-job startup. Existing 23/25-hour assertions remain unchanged.
+
+Lint, build:pages, check:pwa -- /Reha42/ (25 HTTP resources), and workflow YAML checks passed locally. A new GitHub workflow execution for the fixed commit and the actual HTTPS/Android checks remain pending. This local reproduction is not a claim that the GitHub Linux job was rerun successfully. The earlier 49-scenario browser result is unchanged; this correction affects the unit-test environment, not application date calculation.
+
 ## Latest full E2E result — 2026-11-28
 
 The user reported the full configured suite passed all 49 scenarios in a normal terminal after installing the missing full Chromium browser. The agent inspected test-results/.last-run.json: status passed, failedTests empty. This marker does not enumerate tests or command flags; the count comes from the user's report. No successful agent-local rerun is claimed. This supersedes the earlier state with only 3 accepted PWA scenarios; the other 46 are now accepted too.

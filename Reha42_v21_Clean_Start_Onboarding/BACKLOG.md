@@ -19,6 +19,14 @@ Current iteration: Sprint 4 ACTIVE. Sprint 3 CLOSED WITH CARRYOVER by user instr
 
 Testy pisz w trakcie implementacji, nie dopiero w Sprincie 3. Nie rozszerzaj zakresu bez uzgodnienia.
 
+## Pages CI timezone correction — 2026-11-28
+
+The user ran the prepared GitHub workflow and reported two failing Warsaw DST tests: the spring offset was 0 instead of -60, and the autumn day was 24 instead of 25 hours. The build job exited before deployment. Reproduced both exact failures locally by starting the calendar test file with TZ=UTC: 30 passed, 2 failed. This establishes that the existing test.env setting was insufficient for Date's timezone under the worker-thread pool.
+
+Moved process.env.TZ = Europe/Warsaw into the test-mode configuration callback, before worker creation, and removed the late test.env setting. Also set TZ in the Pages build job environment so Node starts in the intended test zone on the GitHub runner. Date utility code and the 23/25-hour assertions remain unchanged. Application builds retain normal browser-local date behavior.
+
+Passed after the fix: the full 146-test suite in 7 files starting from TZ=UTC, lint, Pages build and strict PWA/HTTP check at /Reha42/ (25 resources), and workflow YAML structure checks. Restored the normal root build afterward. No successful remote rerun or live HTTPS installation is inferred from these local results. The user must push the fix and start a new workflow from master so it uses the new commit; rerunning an old failed run would use its old source revision. Content/security/device gates remain open.
+
 ## GitHub Pages test-deployment preparation — 2026-11-28
 
 The user reported the source is on GitHub. Local inspection confirms initial commit 56b00c7, branch master, and origin https://github.com/sborzecki/Reha42.git. Prepared .github/workflows/deploy-pages.yml locally: manual workflow_dispatch only, Node 24/npm ci, lint/unit checks, configure-pages metadata, build:pages/check:pwa at the actual Pages base path, upload only dist, and dependent deploy with scoped Pages/OIDC permissions. It does not publish on push. No new application dependencies or UI were introduced.
