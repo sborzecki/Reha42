@@ -104,10 +104,10 @@ export default function App() {
         {program ? <div className="header-actions">
           <button className="secondary" onClick={() => setModal({ kind: 'stats' })}>Statystyki</button>
           <button className="settings-button secondary" aria-label="Ustawienia" onClick={() => setModal({ kind: 'settings' })}>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 3-1 2 2 3-1 1-3 3-1 1-3-2-2 1-3-3-2-3 1-2-2Z" />
-            <circle cx="11" cy="10.5" r="3" />
-          </svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M9.02 4.79L10.26 2.15L13.74 2.15L14.98 4.79L17.74 3.81L20.19 6.26L19.21 9.02L21.85 10.26L21.85 13.74L19.21 14.98L20.19 17.74L17.74 20.19L14.98 19.21L13.74 21.85L10.26 21.85L9.02 19.21L6.26 20.19L3.81 17.74L4.79 14.98L2.15 13.74L2.15 10.26L4.79 9.02L3.81 6.26L6.26 3.81Z" />
+              <circle cx="12" cy="12" r="3.25" />
+            </svg>
           </button>
         </div> : <span className="header-label">42 dni · krok po kroku</span>}
       </header>

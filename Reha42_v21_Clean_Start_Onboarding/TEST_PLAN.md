@@ -2,6 +2,44 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
+## Independent static code review — 2026-11-30
+
+A separate agent completed the user-requested independent read-only code review: no new P0–P3 findings or code-based publication blocker. Scope included the diff, critical state/lifecycle/settings/activity/stats flows, PWA/CI, package/lock/overrides, review packet and recorded QA evidence. The reviewer independently checked promotion hashes, registry sources/lock consistency, 13 JPEGs and 22 packet source hashes and absence of scripts/forms. No new test/build/install/server run was performed or claimed. A main-agent Node SHA-256 check confirmed the same 92 repository files were unchanged during review. Only documentation records the result afterward; earlier 146-unit/49-E2E/build/audit results retain their scope. The remote workflow and final deployed smoke test remain pending with R42-11.
+
+## Final E2E acceptance and QA closure — 2026-11-30
+
+The user reports all 49 tests passed in the requested final browser run after dependency promotion. Inspected test-results/.last-run.json: passed, failedTests empty. This marker does not enumerate tests or command flags; the count comes from the user's response to the headed-run request. Accept the current local-root Chromium suite as passed; no new agent-run pass is claimed. This supersedes pending-final-regression statements below, while preserving the earlier agent spawn EPERM result as a historical environment failure before scenario execution.
+
+R42-10 is DONE. Local validation is complete: 146 unit/static tests, 49 final E2E scenarios, lint, root/Pages PWA/build/HTTP checks and fresh zero-finding audit for the identical promoted lockfile. Full-content specialist review and P01–P11 phone results remain accepted as user-reported evidence. Only separately authorized final publication and the actual new-deployment smoke test remain. No identical test rerun is needed for this documentation-only status update.
+
+## Promoted dependency set: root acceptance — 2026-11-30
+
+Fresh user-run candidate audit passed: exit 0; info/low/moderate/high/critical/total all zero. Inspected the actual UTF-8 report and promoted the identical candidate manifest/lock after baseline/source checks. Root clean offline npm ci with lifecycle scripts suppressed succeeded. Actual root lint, all 146 tests in seven files, PWA dependency loading, root and /Reha42/ generateSW builds and both strict 25-resource PWA/HTTP checks passed. Workflow YAML validation covers the new suppressed-hooks install and moderate-or-higher audit gate before artifact upload/deploy. Normal root dist is restored, and all 41 files match the validated candidate byte-for-byte. No remote workflow/deployment is inferred.
+
+Fresh root Playwright attempt: npm.cmd run test:e2e stops at spawn EPERM before executing scenarios. Requested the final npm.cmd run test:e2e -- --headed run in the user's normal terminal, after completing all dist mutations and stopping the owned 4173 preview. Await its actual result. The old 49-scenario pass is baseline only. Existing specialist approval and P01–P11 phone acceptance remain valid for their recorded version/scope. Retained EOL/deprecated lint dependencies remain a maintenance limitation despite the current zero-finding audit.
+
+## Isolated security-update candidate verification — 2026-11-30
+
+The user installed the staged candidate with lifecycle hooks suppressed. Candidate-only checks passed: metadata/lock consistency and known direct-advisory matching; npm ls --all without problems; six Workbox old/new glob matching comparisons; ESLint; all 146 unit/static cases in seven files; check:pwa-deps; root and /Reha42/ generateSW builds and strict 25-resource PWA/HTTP checks. A clean npm ci --offline --ignore-scripts --no-audit --no-fund reproduced the 480-package tree from the shared cache. A binary/hash comparison confirmed all 41 candidate root-build files match the existing root output. These results validate the selected Workbox glob override for this application/build setup, not arbitrary future Workbox upgrades or every possible glob option.
+
+Fresh candidate audit is pending because the user's pasted PowerShell pipeline split Out-File into two invalid commands. Replaced that handoff with short node .npm-cache/audit-candidate.cjs, saving UTF-8 JSON through a built-in-only read-only wrapper. No clean audit, root dependency promotion, fresh Playwright run or release acceptance is inferred. Existing medical/phone acceptance remains complete for its recorded content/device scope. Retained ESLint 8 deprecation/EOL remains a maintenance limitation.
+
+## Completed medical/editorial acceptance — 2026-11-30
+
+The user confirms a specialist in postoperative rehabilitation reviewed the full supplied MVP_REVIEW.html packet on 2026-11-30 and approved it without corrections, including graphics, doses, stages and warnings. Record this as user-reported acceptance for content fingerprint 47530dcfe8e63c6c6474e3343afb6046a0738afa7d43ab560f5877d787ae9913. This closes the content/illustration review gate for that version; no application content, profile scope or reviewed packet was changed. Additional reviewer references/identity were not supplied or required to be invented. R42-06 is DONE; R42-10 still requires dependency remediation and final technical regression. No new automated test was necessary for this documentation-only result.
+
+## User-reported Android checklist result — 2026-11-30
+
+After receiving the MVP_REVIEW.html handoff, the user reports all task-2 phone tests passed. Record P01–P11 as passed by user report on the previously identified Xiaomi Redmi Note 8 Pro, including installed standalone launch, direct guide on relaunch, completion persistence, preview-only behavior, stats, unchanged/cancelled/confirmed settings actions, reset, weekly summary, layout and update preservation. This supersedes older pending-device statements for the tested deployment. OS/Chrome versions and exact tested revision were not specified. No new agent-run browser test or final-dependency regression is claimed, and no identical rerun is requested absent a relevant change.
+
+Task 1 also reports specialist approval of the exercises without corrections; reviewer role/date and explicit full-packet scope are requested for the review record. Task 3 installation/audit is starting in the user's terminal. Keep dependency files untouched while it runs; inspect the actual result before testing the final toolchain. The existing 146-unit and 49-browser results retain their recorded scope.
+
+## MVP closure handoff — 2026-11-30
+
+The user accepts the updated phone appearance; itemized functional/device outcomes remain separate. MVP_REVIEW.html contains the personal P01–P11 Android checklist, reviewer questions, exact stage doses/current illustrations and a source fingerprint. Restrict correction/reset checks to synthetic programs and preserve existing personal history. Record OS/Chrome versions, tested deployment revision and each actual result; do not treat the general visual acceptance as all scenarios passing. The weekly-summary device case uses a synthetic operation date eight days earlier instead of changing the device clock. The update/persistence case follows a subsequent authorized test deployment.
+
+Fresh local checks passed: 146 unit/static tests in seven files, lint, Pages build and strict PWA/HTTP checks at /Reha42/ (25 resources). Packet validation confirms 13 exact JPEG embeddings, valid internal anchors, source-rendered safety/scope copy and no scripts, forms or external asset loads. Normal root output is restored/checked afterward. No fresh E2E execution is claimed; the environment's child-process restriction still requires final browser regression in the user's terminal after the remaining fixes. Online audit/metadata retrieval failed with ECONNREFUSED; no security remediation or clean audit is inferred. The last supplied audit and older 49-scenario pass retain their stated scope.
+
 ## Illustration and safety-layout verification — 2026-11-29
 
 Updated the existing atlas artwork check to require real local JPEG headers/end markers and descriptive alt text for all 13 exercise IDs. All 146 tests in 7 files passed, including existing guide/special-state, date, storage and activity cases. Lint passed. Built the real /Reha42/ Pages output: 23 precached entries (963.86 KiB) and strict PWA/HTTP validation passed for 25 resources. The build checker now also asserts every current JPEG is in the worker manifest and verifies its image/jpeg MIME and bytes. Legacy SVGs remain source files outside the active exercise precache. Generated images were visually inspected; a bridge head-support issue was corrected through imagegen before delivery. Exported JPEGs retain 2:1 proportions without clipping.

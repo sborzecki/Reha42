@@ -2,6 +2,38 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
+## Current dependency fixes and validation — 2026-11-30
+
+The audited security-update candidate has been promoted to the root package.json/package-lock.json. The user-run online audit reports zero known findings at every severity; report/lock hashes are recorded in BACKLOG.md. Paired typescript-eslint parser/plugin are 8.74.0. Targeted overrides select patched brace-expansion 1.x/2.x and js-yaml 4.x. Workbox 7.4.1 alone uses exact glob 14.0.6; this crosses its declared major and was validated with old/new matching comparisons, real root/Pages generateSW builds and strict PWA/HTTP checks. Reassess the scoped override when upgrading Workbox. Keep the existing Vite/PWA stack and clinical scope.
+
+Install the committed locked tree with install lifecycle scripts disabled:
+
+```powershell
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+```
+
+The agent environment reproduced this offline using the workspace cache. Root lint, 146 tests, dependency checks and root/Pages PWA checks passed. All 41 generated root files match the tested candidate exactly. The manual-only Pages workflow uses the same suppressed-hooks installation and a separate npm audit --audit-level=moderate gate before build/artifact/deploy. These flags do not sandbox subsequently executed package code. ESLint 8 and its legacy dependencies still emit deprecation warnings; [ESLint marks this release line EOL](https://eslint.org/version-support/). A maintained-major/flat-config migration remains separate maintenance work; zero known audit findings is not a universal safety guarantee.
+
+The user reports all 49 requested final E2E scenarios passed; test-results/.last-run.json also records passed without enumerating the count. QA is complete (R42-10 DONE). The agent's own earlier spawn EPERM does not invalidate the user's normal-terminal execution. No repeated run is needed without a relevant change. No commit/push/deployment has been performed; final publication remains a separate authorized step.
+
+## Final publication handoff
+
+The user-requested independent review by a separate read-only agent is complete (2026-11-30): no new P0–P3 findings or code-based publication blocker. The reviewed 92-file snapshot was unchanged throughout review; only result documentation was updated afterward. Scope/results are recorded in BACKLOG.md. This review does not itself run or authorize publication.
+
+The prepared source changes are on local master, following commit 345e432. After explicit approval, commit the reviewed files and push master using normal VS Code Git controls or the user's terminal. Suggested commit subject: Fix dependency vulnerabilities and settings icon. Workspace cache, candidate installation, audit JSON and browser artifacts are ignored and should remain local. The reviewed MVP_REVIEW.html snapshot and updated project documentation belong with the source changes.
+
+Pushing does not deploy. On GitHub, select Actions > Deploy Android test to GitHub Pages > Run workflow > master. Start a new run for the newly pushed commit; rerunning an older run reuses older source. Confirm build and deploy both succeed and use the actual deployment URL shown by the job. At the expected /Reha42/ site, check the gear icon, exercise images, direct guide on relaunch and persistence of a synthetic completion. Allow the worker update to activate by closing all Reha42 windows/tabs and reopening; preserve existing site data. Record the deployed commit and smoke outcome, then close R42-11 and Sprint 4. Earlier phone acceptance does not itself constitute this final-deployment result.
+
+## MVP review handoff — 2026-11-30
+
+Current dependency instructions above supersede the operational install/audit-fix block in the preserved review snapshot. The controlled candidate process and zero-finding audit are complete, and the validated fixes are in the root. Use the locked installation with --ignore-scripts; do not use automatic audit fix --force. The reviewed clinical content is unchanged.
+
+Review outcome reported by the user: a specialist in postoperative rehabilitation approved the complete packet (including illustrations, doses, stages and warnings) on 2026-11-30, without corrections. The reviewed content fingerprint is 47530dcfe8e63c6c6474e3343afb6046a0738afa7d43ab560f5877d787ae9913. The original packet is preserved as the review snapshot; its earlier pending-review wording describes the handoff state. BACKLOG.md records the completed review and remaining dependency/final-release work. All P01–P11 phone checks also passed by user report. Older pending-review/device statements below are historical where superseded.
+
+[MVP_REVIEW.html](MVP_REVIEW.html) is a self-contained Polish review packet for the user and medical/editorial reviewer. It embeds the exact current 13 JPEGs, atlas instructions, all four stage-specific dose tables, source-rendered safety/scope copy, review questions, Android acceptance steps, and a source/content fingerprint. It contains no patient records, scripts or external image loads and can be shared as a single HTML file or printed to PDF. It records pending review, not clinical acceptance. Regenerate it when reviewed source files or artwork change; the workspace helper is .npm-cache/prepare-mvp-review.mjs.
+
+The user completed specialist review, phone acceptance, candidate installation/audit and final browser execution. The agent completed dependency fixes, local validation and release preparation. Final publication remains a separate user decision. See the latest BACKLOG/HANDOVER/TEST_PLAN entries; older pending-review/device/browser/publication statements below are historical where superseded by later reports.
+
 ## Current PWA integration — updated 2026-11-28
 
 Android HTTPS setup: the user's origin is https://github.com/sborzecki/Reha42.git and the current branch is master. .github/workflows/deploy-pages.yml is prepared locally and runs only through workflow_dispatch, never automatically on push. It installs locked dependencies on Node 24, runs lint/unit checks, reads the real Pages base path, builds/checks the PWA at that path, uploads only dist, and deploys the checked artifact. The ignored .env.pages.local sets /Reha42/ for local Pages builds; the workflow derives its own path from Pages metadata.
