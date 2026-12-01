@@ -2,7 +2,13 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
-## Current iteration — Sprint 4
+## Current status — MVP released; Sprint 4 closed
+
+Latest result (2026-12-01): the user authorized deployment, committed/pushed the reviewed release as 0695767 (master/origin/master; timestamp 2026-12-01T00:07:43+01:00), and now confirms the updated application looks correct on the phone after comparing the expected settings gear. Accept the final visual/update smoke result as user-reported evidence on the existing GitHub Pages target, alongside earlier P01–P11 functional/device acceptance. No independent remote CI-log inspection or deployment ID is claimed. Git was clean before closure documentation.
+
+R42-11 is DONE; all R42-01–R42-11 tasks are complete and Sprint 4 is CLOSED. The MVP release is complete within its documented reference-profile scope. Prior 146 unit/static tests, 49 final E2E tests, build/lint/root+Pages PWA checks, recorded zero-finding audit, specialist approval and independent code review remain their separately recorded evidence. This turn changes closure documentation only; do not repeat tests or publish again just for these notes. Existing user authorization was fulfilled; do not ask for it again for the completed release.
+
+Next scope is not yet selected. Asked the user to choose technical maintenance (recommended removal of ESLint 8 EOL debt), UI refinement or a newly specified feature. Do not invent a new product sprint, broaden medical profiles or start another dependency install from this generic continuation alone. Known ESLint/Workbox/storage limitations remain documented maintenance considerations. No code change, Git mutation or new remote action was performed in this closure. All older active/pending-publication statements below are historical checkpoints superseded by this status.
 
 Independent review (2026-11-30): user explicitly requested a separate reviewer before publication. /root/independent_code_review completed a read-only review of the diff, critical program/storage/settings/activity/stats flows, PWA/CI, dependency manifest/lock/overrides and review/QA artifacts. No new P0–P3 findings or code-based publication blocker. Independently verified package source/lock consistency, promotion hashes, 13 JPEGs and 22 packet source hashes, script/form absence and audit/Playwright evidence consistency. No files changed or installation/tests/builds/servers run by the reviewer. Main agent verified all 92 repository file hashes stayed unchanged throughout review using Node SHA-256; only this result's documentation is updated afterward. Known recorded limitations remain. R42-01–10 stay DONE, R42-11 pending separate authorization and actual publication/smoke test. The requested independent-review gate is complete; no agent Git mutation or publication occurred.
 

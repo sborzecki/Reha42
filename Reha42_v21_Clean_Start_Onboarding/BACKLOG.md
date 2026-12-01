@@ -1,7 +1,7 @@
 # Backlog v2.1 — Clean Start
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
-Current iteration: Sprint 4 ACTIVE for publication only. Sprint 3 CLOSED WITH CARRYOVER by user instruction. Status: R42-01–R42-10 DONE. The user reports all 49 final E2E scenarios passed on the updated source/toolchain; the workspace marker also records passed. Medical/editorial and phone acceptance, dependency remediation, zero-finding audit, lint/unit/build/PWA checks are complete. R42-11 TODO, ready for separately authorized commit/push/publication and a deployed smoke test. No dates assigned. Historical entries below retain their original sprint context.
+Current status: MVP RELEASED; Sprint 4 CLOSED on 2026-12-01. R42-01–R42-11 are DONE. The user authorized publication and confirms the updated application now looks correct on the phone after comparing the settings gear. Release source is commit 0695767 on master/origin/master. Accept the final phone visual/update smoke check as user-reported evidence, alongside the recorded full device, medical, automated QA, zero-finding audit and independent review results. No independent remote CI-log inspection is claimed. No new product sprint is active; agree the next scope separately. Historical entries below retain their original checkpoint context.
 
 | ID | Sprint | Zadanie | Kryterium ukończenia |
 |---|---|---|---|
@@ -18,6 +18,16 @@ Current iteration: Sprint 4 ACTIVE for publication only. Sprint 3 CLOSED WITH CA
 | R42-11 | 4 (z 3) | Publikacja | Po osobnej zgodzie użytkownika i spełnieniu kryteriów wydania; smoke test GitHub Pages. |
 
 Testy pisz w trakcie implementacji, nie dopiero w Sprincie 3. Nie rozszerzaj zakresu bez uzgodnienia.
+
+## MVP publication and Sprint 4 closure — 2026-12-01
+
+The user explicitly authorized publication after QA and independent review, then committed/pushed the reviewed changes. Read-only Git inspection shows master and origin/master at 0695767 (commit timestamp 2026-12-01T00:07:43+01:00), with a clean worktree before these closure notes. Target: the existing GitHub Pages application at https://sborzecki.github.io/Reha42/.
+
+After asking to compare the settings icon, the user confirms everything now looks correct on the phone and requests continuing. Accept this as user-reported final deployed visual/update smoke evidence for the released version, together with the previously accepted P01–P11 device/functional checks. Do not invent independent GitHub build/deploy logs, a remote deployment ID or new browser execution; those were not supplied or retrieved. The observed correct new icon identifies the requested UI update, while the existing 146-unit/49-E2E/build/audit/content evidence retains its recorded scope.
+
+R42-11 is DONE and Sprint 4 is CLOSED. R42-01–R42-11 are complete; the documented MVP is released. Only documentation records this closure, with no application, medical content, storage or dependency changes. No repeated tests, new publication or release tag is needed for these notes. Do not reopen the same acceptance gates without a relevant change or new concern.
+
+Remaining maintenance notes are separate from MVP completion: retained ESLint 8 EOL/deprecated lint dependencies; the tested Workbox-scoped glob override to reassess on future updates; known local-storage/cross-tab limits; and the reference-only exercise scope. Asked the user to choose the next direction (recommended technical maintenance, further UI refinement or a separately specified feature). No new sprint, feature, medical profile or dependency upgrade is started by this closure.
 
 ## Independent code review completed — 2026-11-30
 

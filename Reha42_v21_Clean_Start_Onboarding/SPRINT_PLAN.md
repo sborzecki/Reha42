@@ -23,7 +23,11 @@ Rozpoczęty na polecenie użytkownika. Zachowaj identyfikatory R42-09–R42-11 o
 
 5 sprintów (0–4), 11 zadań; bez przypisanych terminów. Nie dodano nowych funkcji produktu. Testy jednostkowe i E2E rozwijane w odpowiednich sprintach.
 
-## Current closure status — 2026-11-30
+## Current closure status — 2026-12-01
+
+MVP RELEASED; Sprint 4 CLOSED. R42-01–R42-11 are DONE. The user authorized publication and confirms the updated app looks correct on the phone; release source 0695767 is on master/origin/master. Accept the final deployed visual/update smoke as user-reported evidence alongside the recorded full device, content, independent review, automated QA and audit results. No new product sprint is active. Agree the next scope separately; maintenance debt is documented in BACKLOG.md. The checkpoint below and older implementation statuses are historical.
+
+## Earlier closure readiness — 2026-11-30
 
 R42-01–R42-10 are DONE. The user reports the final 49 E2E scenarios passed after the promoted dependency fixes; the passed marker was inspected. Root lint, 146 unit/static tests, root/Pages build/PWA checks and fresh zero-finding audit are recorded, as are full specialist and phone acceptance. Sprint 4 remains ACTIVE only for R42-11: separate commit/push/publication authorization, the manual Pages workflow and an actual deployed smoke test. The complete publication handoff is in README.md; do not mark the sprint/release complete before that final result. Historical implementation statuses below retain their checkpoint date.
 

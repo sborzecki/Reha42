@@ -2,6 +2,12 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
+## MVP release status — 2026-12-01
+
+The documented MVP is released; Sprint 4 and R42-01–R42-11 are complete. Release source: 0695767 on master/origin/master. The user authorized publication and confirms the updated application now looks correct on the phone, including the expected settings gear. Target: https://sborzecki.github.io/Reha42/. This final deployed visual/update smoke is user-reported; no independent remote CI-log inspection is claimed. Earlier full phone/content acceptance, 146 unit/static tests, 49 final E2E tests, build/lint/PWA checks, the recorded zero-finding audit and independent review retain their documented scope.
+
+Only closure documentation changes after the release. No rebuild or repeat acceptance is needed for those notes. Next work is not yet scoped; retain the reference-only plan and known maintenance limitations. Historical handoff/pending-publication text below describes earlier checkpoints, not unfinished MVP work.
+
 ## Current dependency fixes and validation — 2026-11-30
 
 The audited security-update candidate has been promoted to the root package.json/package-lock.json. The user-run online audit reports zero known findings at every severity; report/lock hashes are recorded in BACKLOG.md. Paired typescript-eslint parser/plugin are 8.74.0. Targeted overrides select patched brace-expansion 1.x/2.x and js-yaml 4.x. Workbox 7.4.1 alone uses exact glob 14.0.6; this crosses its declared major and was validated with old/new matching comparisons, real root/Pages generateSW builds and strict PWA/HTTP checks. Reassess the scoped override when upgrading Workbox. Keep the existing Vite/PWA stack and clinical scope.

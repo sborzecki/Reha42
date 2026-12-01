@@ -2,6 +2,12 @@
 
 Rewizja dokumentacji: v2.1 — Clean Start / onboarding i ustawienia.
 
+## Final deployed smoke acceptance — 2026-12-01
+
+The user confirms the updated phone application now looks correct after the release instructions and the comparison of old/current settings icons. Record the final deployed visual/update smoke as passed by user report on the existing GitHub Pages application. Release source is 0695767, observed on local master/origin/master. Previous full P01–P11 functional/device acceptance, 49 final E2E and 146 unit/static results retain their stated scope. No independent remote workflow log, deployment ID or new automated browser run is inferred from this report.
+
+R42-11 and Sprint 4 are complete. No new test is necessary for these documentation-only closure notes. Keep the clinical review packet/content unchanged and all known maintenance limitations explicit. A future code/dependency change should trigger checks appropriate to that change; the completed release does not require identical repeated acceptance now.
+
 ## Independent static code review — 2026-11-30
 
 A separate agent completed the user-requested independent read-only code review: no new P0–P3 findings or code-based publication blocker. Scope included the diff, critical state/lifecycle/settings/activity/stats flows, PWA/CI, package/lock/overrides, review packet and recorded QA evidence. The reviewer independently checked promotion hashes, registry sources/lock consistency, 13 JPEGs and 22 packet source hashes and absence of scripts/forms. No new test/build/install/server run was performed or claimed. A main-agent Node SHA-256 check confirmed the same 92 repository files were unchanged during review. Only documentation records the result afterward; earlier 146-unit/49-E2E/build/audit results retain their scope. The remote workflow and final deployed smoke test remain pending with R42-11.
